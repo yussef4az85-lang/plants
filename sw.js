@@ -35,8 +35,11 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
-// استرجاع الملفات من الكاش عند انقطاع الإنترنت
+// استرجاع ملفات التطبيق فقط من الكاش وترك صور ويكيبيديا للإنترنت المباشر
 self.addEventListener('fetch', (event) => {
+  if (!event.request.url.startsWith(self.location.origin)) {
+    return; // تجاهل الروابط الخارجية مثل ويكيبيديا
+  }
   event.respondWith(
     caches.match(event.request).then((cachedResponse) => {
       return cachedResponse || fetch(event.request);
