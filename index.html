@@ -7,6 +7,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
     <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#2e7d32">
+<meta name="referrer" content="no-referrer">
 
 </head>
 <body>
@@ -467,77 +468,139 @@ body {
 
 ];
 
-
-
-
-    
 const grid = document.getElementById('plantsGrid');
 const searchInput = document.getElementById('searchInput');
 const modal = document.getElementById('modal');
+const loader = document.getElementById('loader');
 
-// تجميع الروابط برمجياً لمنع المتصفح من اختصارها عند النسخ
+// ترجمة أسماء الفئات للعرض بالعربية
+const categoryNames = {
+    indoor: "داخلية",
+    outdoor: "خارجية",
+    succulent: "صباريات",
+    herbs: "أعشاب طهي",
+    fruits: "فواكه",
+    flowers: "أزهار",
+    vegetables: "خضراوات"
+};
+
 const w3Namespace = ["http:", "", "www.w3.org", "2000", "svg"].join("/");
 const wikiApiBase = ["https:", "", "en.wikipedia.org", "w", "api.php"].join("/");
 
-const defaultPlaceholder = `data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='${w3Namespace}' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect fill='%23d8f3dc' width='400' height='300'/%3E%3Ctext fill='%232d6a4f' font-family='sans-serif' font-size='22' font-weight='bold' x='50%25' y='50%25' text-anchor='middle' dy='.3em'%3E%F0%9F%8C%BF جاري تحميل الصورة...%3C/text%3E%3C/svg%3E`;
+const createPlaceholder = (text) => `data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='${w3Namespace}' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect fill='%23d8f3dc' width='400' height='300'/%3E%3Ctext fill='%232d6a4f' font-family='sans-serif' font-size='20' font-weight='bold' x='50%25' y='50%25' text-anchor='middle' dy='.3em'%3E${encodeURIComponent(text)}%3C/text%3E%3C/svg%3E`;
 
-const imageCache = {};
+const loadingPlaceholder = createPlaceholder("🌿 جاري تحميل الصورة...");
+const noImagePlaceholder = createPlaceholder("🌿 موسوعة النباتات");
 
-let imgQueueDelay = 0;
+const imageCache = JSON.parse(localStorage.getItem('plantImagesCache') || '{}');
+const requestQueue = [];
+let isProcessingQueue = false;
 
-async function fetchRealPlantImage(scientificName, imgElement) {
-    if (imageCache[scientificName]) {
-        imgElement.src = imageCache[scientificName];
-        return;
-    }
+// معالجة طلبات الصور بالتتابع لتجنب حظر ويكيبيديا
+async function processImageQueue() {
+    if (isProcessingQueue || requestQueue.length === 0) return;
+    isProcessingQueue = true;
 
-    const cleanName = scientificName.split(' ').slice(0, 2).join(' ').replace(/[()'"]/g, '').trim();
-    
-    const delay = imgQueueDelay;
-    imgQueueDelay += 25;
-    setTimeout(() => { if (imgQueueDelay > 0) imgQueueDelay -= 25; }, delay + 50);
-    await new Promise(r => setTimeout(r, delay));
+    while (requestQueue.length > 0) {
+        const { scientificName, imgElement } = requestQueue.shift();
+        
+        if (imageCache[scientificName]) {
+            imgElement.src = imageCache[scientificName];
+            continue;
+        }
 
-    try {
-        const apiUrl = wikiApiBase + "?action=query&generator=search&gsrsearch=" + encodeURIComponent(cleanName) + "&gsrlimit=1&prop=pageimages&format=json&pithumbsize=400&origin=*";
-        const res = await fetch(apiUrl);
-        if (res.ok) {
-            const data = await res.json();
-            if (data.query && data.query.pages) {
-                const pageId = Object.keys(data.query.pages)[0];
-                if (data.query.pages[pageId].thumbnail) {
-                    const imgSrc = data.query.pages[pageId].thumbnail.source;
-                    imageCache[scientificName] = imgSrc;
-                    imgElement.src = imgSrc;
+        const cleanName = scientificName.split(' ').slice(0, 2).join(' ').replace(/[()'"]/g, '').trim();
+        let foundUrl = null;
+
+        try {
+            const res1 = await fetch(`https://wikipedia.org{encodeURIComponent(cleanName)}`);
+            if (res1.ok) {
+                const data1 = await res1.json();
+                if (data1.thumbnail && data1.thumbnail.source) {
+                    foundUrl = data1.thumbnail.source;
                 }
             }
+        } catch (e) {}
+
+        if (!foundUrl) {
+            try {
+                const res2 = await fetch(`${wikiApiBase}?action=query&generator=search&gsrsearch=${encodeURIComponent(cleanName)}&gsrlimit=1&prop=pageimages&piprop=thumbnail&pithumbsize=400&format=json&origin=*`);
+                if (res2.ok) {
+                    const data2 = await res2.json();
+                    if (data2.query && data2.query.pages) {
+                        const pageId = Object.keys(data2.query.pages)[0];
+                        if (data2.query.pages[pageId].thumbnail) {
+                            foundUrl = data2.query.pages[pageId].thumbnail.source;
+                        }
+                    }
+                }
+            } catch (e) {}
         }
-    } catch (e) {}
+
+        if (foundUrl) {
+            imageCache[scientificName] = foundUrl;
+            localStorage.setItem('plantImagesCache', JSON.stringify(imageCache));
+            imgElement.src = foundUrl;
+        } else {
+            imgElement.src = noImagePlaceholder;
+        }
+
+        await new Promise(r => setTimeout(r, 150));
+    }
+
+    isProcessingQueue = false;
 }
 
-
+// تحميل الصورة فقط عند ظهور البطاقة على الشاشة
+const imgObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            const img = entry.target;
+            const sciName = img.dataset.sci;
+            if (imageCache[sciName]) {
+                img.src = imageCache[sciName];
+            } else {
+                requestQueue.push({ scientificName: sciName, imgElement: img });
+                processImageQueue();
+            }
+            observer.unobserve(img);
+        }
+    });
+}, { rootMargin: "200px" });
 
 function displayPlants(filterCat = "all", searchTerm = "") {
     grid.innerHTML = "";
     
     const filtered = plantData.filter(p => {
         const matchesCat = filterCat === "all" || p.cat === filterCat;
-        const matchesSearch = p.name.includes(searchTerm.trim()) || p.en.toLowerCase().includes(searchTerm.trim().toLowerCase());
+        const term = searchTerm.trim().toLowerCase();
+        const matchesSearch = p.name.includes(searchTerm.trim()) || p.en.toLowerCase().includes(term);
         return matchesCat && matchesSearch;
     });
+
+    loader.style.textAlign = "center";
+    loader.style.padding = "20px";
+    loader.style.color = "#555";
+    loader.textContent = filtered.length > 0 
+        ? `تم عرض ${filtered.length} نبتة` 
+        : "لا توجد نباتات مطابقة لبحثك 🌿";
 
     filtered.forEach(p => {
         const card = document.createElement('div');
         card.className = 'plant-card';
+        const arabicCat = categoryNames[p.cat] || p.cat;
+        const initialSrc = imageCache[p.en] || loadingPlaceholder;
         
         card.innerHTML = `
-            <span class="category-tag">${p.cat}</span>
-            <img src="${defaultPlaceholder}" alt="${p.name}" loading="lazy">
+            <span class="category-tag">${arabicCat}</span>
+            <img src="${initialSrc}" data-sci="${p.en}" alt="${p.name}" referrerpolicy="no-referrer">
             <h3>${p.name}</h3>
         `;
         
         const imgTag = card.querySelector('img');
-        fetchRealPlantImage(p.en, imgTag);
+        if (!imageCache[p.en]) {
+            imgObserver.observe(imgTag);
+        }
 
         card.onclick = () => showModal(p, imgTag.src);
         grid.appendChild(card);
@@ -546,21 +609,22 @@ function displayPlants(filterCat = "all", searchTerm = "") {
 
 function showModal(p, img) {
     const modalData = document.getElementById('modalData');
+    const arabicCat = categoryNames[p.cat] || p.cat;
     modalData.innerHTML = `
-        <img src="${img}" style="width:100%; border-radius:15px; height:250px; object-fit:cover;">
+        <img src="${img}" referrerpolicy="no-referrer" style="width:100%; border-radius:15px; height:250px; object-fit:cover;">
         <h2 style="color:var(--main-green)">${p.name} <small style="font-size:0.8rem; color:#666;">(${p.en})</small></h2>
         <p>${p.desc}</p>
         <div class="care-info">
             <div>💧 <b>الري:</b><br>${p.water}</div>
             <div>☀️ <b>الإضاءة:</b><br>${p.light}</div>
-            <div>🌿 <b>الفئة:</b><br>${p.cat}</div>
+            <div>🌿 <b>الفئة:</b><br>${arabicCat}</div>
             <div>🟫 <b>التربة:</b><br>${p.soil}</div>
             <div>📅 <b>وقت الزراعة:</b><br>${p.plantingTime}</div>
-            <div>🌱<b>طريقة الزراعة:</b><br>${p.plantingMethod}</div>
+            <div>🌱 <b>طريقة الزراعة:</b><br>${p.plantingMethod}</div>
             <div>✨ <b>الاستخدامات:</b><br>${p.uses}</div>
             <div>🩺 <b>الأمراض والحلول:</b><br>${p.diseasesAndSolutions}</div>
         </div>
-        <button onclick="window.print()" style="margin-top:20px; padding:10px; width:100%; cursor:pointer; background:var(--main-green); color:white; border:none; border-radius:10px;">تحميل دليل العناية (PDF)</button>
+        <button onclick="window.print()" style="margin-top:20px; padding:10px; width:100%; cursor:pointer; background:var(--main-green); color:white; border:none; border-radius:10px; font-family:'Cairo',sans-serif; font-weight:bold;">تحميل دليل العناية (PDF)</button>
     `;
     modal.style.display = "block";
 }
@@ -578,16 +642,26 @@ document.querySelectorAll('.filter-btn').forEach(btn => {
 document.querySelector('.close').onclick = () => modal.style.display = "none";
 window.onclick = (e) => { if (e.target == modal) modal.style.display = "none"; }
 
-displayPlants();
- if ('serviceWorker' in navigator) {
+if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js')
-        .then(() => console.log('التطبيق جاهز للعمل بدون إنترنت!'))
-        .catch((err) => console.log('فشل التسجيل:', err));
+        navigator.serviceWorker.register('./sw.js').then((reg) => {
+            reg.update();
+        });
     });
-  }
-  displayPlants();
 
+    let refreshing = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (!refreshing) {
+            refreshing = true;
+            window.location.reload();
+        }
+    });
+}
+
+displayPlants();
     </script>
 </body>
 </html>
+
+
+    
