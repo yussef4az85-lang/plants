@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>موسوعة النباتات الكبرى</title>
-    <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
     <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#2e7d32">
@@ -484,41 +483,38 @@ const defaultPlaceholder = `data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='${w3N
 
 const imageCache = {};
 
-const imageObserver = new IntersectionObserver((entries, observer) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            const img = entry.target;
-            const sciName = img.dataset.sci;
-            if (sciName) {
-                loadSinglePlantImage(sciName, img);
-                observer.unobserve(img);
-            }
-        }
-    });
-}, { rootMargin: "200px" });
+let imgQueueDelay = 0;
 
-function fetchRealPlantImage(scientificName, imgElement) {
+async function fetchRealPlantImage(scientificName, imgElement) {
     if (imageCache[scientificName]) {
         imgElement.src = imageCache[scientificName];
         return;
     }
-    imgElement.dataset.sci = scientificName;
-    imageObserver.observe(imgElement);
-}
 
-async function loadSinglePlantImage(scientificName, imgElement) {
     const cleanName = scientificName.split(' ').slice(0, 2).join(' ').replace(/[()'"]/g, '').trim();
+    
+    const delay = imgQueueDelay;
+    imgQueueDelay += 25;
+    setTimeout(() => { if (imgQueueDelay > 0) imgQueueDelay -= 25; }, delay + 50);
+    await new Promise(r => setTimeout(r, delay));
+
     try {
-        const res = await fetch(`https://wikipedia.org{encodeURIComponent(cleanName)}`);
+        const apiUrl = wikiApiBase + "?action=query&generator=search&gsrsearch=" + encodeURIComponent(cleanName) + "&gsrlimit=1&prop=pageimages&format=json&pithumbsize=400&origin=*";
+        const res = await fetch(apiUrl);
         if (res.ok) {
             const data = await res.json();
-            if (data.thumbnail && data.thumbnail.source) {
-                imageCache[scientificName] = data.thumbnail.source;
-                imgElement.src = data.thumbnail.source;
+            if (data.query && data.query.pages) {
+                const pageId = Object.keys(data.query.pages)[0];
+                if (data.query.pages[pageId].thumbnail) {
+                    const imgSrc = data.query.pages[pageId].thumbnail.source;
+                    imageCache[scientificName] = imgSrc;
+                    imgElement.src = imgSrc;
+                }
             }
         }
     } catch (e) {}
 }
+
 
 
 function displayPlants(filterCat = "all", searchTerm = "") {

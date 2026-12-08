@@ -1,9 +1,10 @@
-const CACHE_NAME = 'plants-guide-v3';
+const CACHE_NAME = 'plants-guide-v4';
 
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './manifest.json'
+  // إذا كان لديك ملف style.css حقيقي في المجلد، أضف './style.css' هنا
 ];
 
 self.addEventListener('install', (event) => {
@@ -28,9 +29,13 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (!event.request.url.startsWith(self.location.origin)) {
-    return; // السماح بتحميل صور ويكيبيديا مباشرة من الإنترنت
+    return;
   }
   event.respondWith(
-    caches.match(event.request).then((cached) => cached || fetch(event.request))
+    caches.match(event.request).then((cached) => {
+      return cached || fetch(event.request).catch(() => {
+        return new Response('', { status: 404, statusText: 'Not Found' });
+      });
+    })
   );
 });
