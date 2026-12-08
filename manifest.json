@@ -1,0 +1,26 @@
+{
+  "name": "موسوعة النباتات - دليلك الشامل للزراعة",
+  "short_name": "نباتاتي",
+  "description": "دليل شامل لزراعة ورعاية 100 نبات منزلي وخارجي وعطري ومثمر وطرق علاج أمراضها.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f7f5",
+  "theme_color": "#2e7d32",
+  "orientation": "portrait",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
