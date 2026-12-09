@@ -1,4 +1,4 @@
-const CACHE_NAME = 'plants-guide-v6'; // غيّر الرقم إلى v7، v8 مع كل تحديث
+const CACHE_NAME = 'plants-guide-v7';
 
 const ASSETS_TO_CACHE = [
   './',
