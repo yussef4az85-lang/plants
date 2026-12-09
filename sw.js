@@ -1,17 +1,16 @@
-const CACHE_NAME = 'plants-guide-v4';
+const CACHE_NAME = 'plants-guide-v6'; // غيّر الرقم إلى v7، v8 مع كل تحديث
 
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './manifest.json'
-  // إذا كان لديك ملف style.css حقيقي في المجلد، أضف './style.css' هنا
 ];
 
 self.addEventListener('install', (event) => {
+  self.skipWaiting();
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS_TO_CACHE))
   );
-  self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
@@ -22,20 +21,20 @@ self.addEventListener('activate', (event) => {
           if (cache !== CACHE_NAME) return caches.delete(cache);
         })
       )
-    )
+    ).then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
 self.addEventListener('fetch', (event) => {
-  if (!event.request.url.startsWith(self.location.origin)) {
-    return;
-  }
+  if (!event.request.url.startsWith(self.location.origin)) return;
+
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      return cached || fetch(event.request).catch(() => {
-        return new Response('', { status: 404, statusText: 'Not Found' });
-      });
-    })
+    fetch(event.request)
+      .then((networkResponse) => {
+        const responseClone = networkResponse.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, responseClone));
+        return networkResponse;
+      })
+      .catch(() => caches.match(event.request))
   );
 });
