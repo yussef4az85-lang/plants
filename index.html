@@ -197,15 +197,22 @@ body {
         </div>
         <div id="loader" class="loader">جاري تحميل المزيد من النباتات...</div>
     </main>
-
     <!-- النافذة المنبثقة -->
     <div id="modal" class="modal">
-        <div class="modal-content">
-            <span class="close">&times;</span>
-            <div id="modalData"></div>
+      <div class="modal-content">
+        <span class="close">&times;</span>
+        <div id="modalData"></div>
+
+        <!-- بداية منطقة الإعلان داخل تفاصيل النبات -->
+        <div style="margin-top: 20px; padding: 10px; text-align: center; background: #f8f9fa; border-radius: 10px; border: 1px solid #e9ecef;">
+          <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org"></script>
+          <div id="container-08de19a44ca290d3e6a0e0a8be180e18"></div>
         </div>
+        <!-- نهاية منطقة الإعلان -->
+      </div>
     </div>
 
+    
     <script>
     const planstData = []
     // --- 1. نباتات داخلية (indoor) ---
