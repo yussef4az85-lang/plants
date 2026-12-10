@@ -214,9 +214,36 @@ body {
       <div class="modal-content">
         <span class="close">&times;</span>
         <div id="modalData"></div>
-        <a href="https://amazon.eg" target="_blank" rel="nofollow sponsored" style="display: block; background: #FF9900; color: #111; text-align: center; padding: 12px; border-radius: 8px; text-decoration: none; font-weight: bold; margin-top: 15px;">
-    🛒 اشترِ سماد NPK المتوازن المناسب لهذا النبات من أمازون
-</a>
+<div style="margin-top: 15px; display: flex; flex-direction: column; gap: 10px;">
+    <a id="buyPlantSeedBtn" href="#" target="_blank" rel="nofollow sponsored" style="display: block; background: #FF9900; color: #111; text-align: center; padding: 12px; border-radius: 10px; text-decoration: none; font-weight: bold; font-size: 14px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+        🌱 اشترِ بذور أو شتلات هذه النبتة
+    </a>
+
+    <button type="button" onclick="const box = document.getElementById('careSuppliesBox'); box.style.display = box.style.display === 'none' ? 'grid' : 'none';" style="width: 100%; background: #2e7d32; color: #fff; border: none; padding: 12px; border-radius: 10px; font-weight: bold; font-size: 14px; cursor: pointer; font-family: inherit;">
+        🧰 تصفح مستلزمات وأدوات الرعاية ▾
+    </button>
+
+    <div id="careSuppliesBox" style="display: none; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 5px; padding: 12px; background: #f8faf8; border-radius: 10px; border: 1px solid #e0e8e0;">
+        <a id="btnNpkSmall" href="#" target="_blank" rel="nofollow sponsored" style="background: #FFA41C; color: #111; text-align: center; padding: 11px 8px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 13px;">
+            🌱 سماد NPK (عبوة صغيرة)
+        </a>
+        <a id="btnNpkLarge" href="#" target="_blank" rel="nofollow sponsored" style="background: #FF9900; color: #111; text-align: center; padding: 11px 8px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 13px;">
+            🌿 سماد NPK (1 كجم)
+        </a>
+        <a id="btnSoil" href="#" target="_blank" rel="nofollow sponsored" style="background: #388e3c; color: #fff; text-align: center; padding: 11px 8px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 13px;">
+            🪴 تربة زراعية مخصبة
+        </a>
+        <a id="btnTools" href="#" target="_blank" rel="nofollow sponsored" style="background: #1b5e20; color: #fff; text-align: center; padding: 11px 8px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 13px;">
+            🛠️ طقم أدوات زراعة
+        </a>
+        <a id="btnMoisture" href="#" target="_blank" rel="nofollow sponsored" style="grid-column: 1 / -1; width: 65%; margin: 0 auto; background: #00695c; color: #fff; text-align: center; padding: 11px 8px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 13px;">
+            💧 جهاز قياس رطوبة التربة
+        </a>
+    </div>
+</div>
+
+    </div>
+</div>
 
 
         </div>
@@ -647,6 +674,28 @@ function showModal(p, img) {
         </div>
         <button onclick="window.print()" style="margin-top:20px; padding:10px; width:100%; cursor:pointer; background:var(--main-green); color:white; border:none; border-radius:10px; font-family:'Cairo',sans-serif; font-weight:bold;">تحميل دليل العناية (PDF)</button>
     `;
+           const amzDomain = "https:" + "//www.amazon.eg";
+    const amzTag = "nabtatak-21";
+
+    const seedBtn = document.getElementById('buyPlantSeedBtn');
+    if (seedBtn && p) {
+        const searchName = p.en ? p.en : p.name;
+        seedBtn.href = amzDomain + "/s?k=" + encodeURIComponent(searchName + " seeds plant") + "&tag=" + amzTag;
+        seedBtn.textContent = "🌱 اشترِ بذور أو شتلات " + p.name;
+    }
+
+    document.getElementById('btnNpkSmall').href = amzDomain + "/s?k=NPK+20+20+20+fertilizer+100g&tag=" + amzTag;
+    document.getElementById('btnNpkLarge').href = amzDomain + "/dp/B097QLGNXW?tag=" + amzTag;
+    document.getElementById('btnSoil').href = amzDomain + "/s?k=peat+moss+potting+soil&tag=" + amzTag;
+    document.getElementById('btnTools').href = amzDomain + "/s?k=gardening+tools+set&tag=" + amzTag;
+    document.getElementById('btnMoisture').href = amzDomain + "/s?k=soil+moisture+meter&tag=" + amzTag;
+
+    const suppliesBox = document.getElementById('careSuppliesBox');
+    if (suppliesBox) {
+        suppliesBox.style.display = 'none';
+    }
+
+
     modal.style.display = "block";
 }
 
