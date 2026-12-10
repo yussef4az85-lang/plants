@@ -751,6 +751,20 @@ if ('serviceWorker' in navigator) {
 </div>
   <!-- نهاية إعلان البانر السفلي -->
    <script data-cfasync="false" src="https://bauval.org/14/fe029b51f1a8c582f365b89a55bbdd0a"></script>
+<!-- زر الترجمة الفورية في الأعلى بعيداً عن الإعلانات -->
+<div id="google_translate_element" style="position: fixed; top: 15px; left: 15px; z-index: 9999; background: #ffffff; padding: 5px 10px; border-radius: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.15); border: 1px solid #2d6a4f;"></div>
+
+<script type="text/javascript">
+function googleTranslateElementInit() {
+  new google.translate.TranslateElement({
+    pageLanguage: 'ar',
+    includedLanguages: 'en,fr,es,de,tr,ru',
+    layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+    autoDisplay: false
+  }, 'google_translate_element');
+}
+</script>
+<script type="text/javascript" src="https://google.com"></script>
 
 </body>
 </html>
