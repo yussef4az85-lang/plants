@@ -779,24 +779,31 @@ function googleTranslateElementInit() {
 function toggleLanguage() {
   var isEnglish = document.cookie.indexOf('googtrans=/ar/en') !== -1;
   var select = document.querySelector('.goog-te-combo');
-  
+  var domain = window.location.hostname;
+
   if (!isEnglish) {
     document.cookie = "googtrans=/ar/en; path=/";
+    document.cookie = "googtrans=/ar/en; domain=" + domain + "; path=/";
     if (select) {
       select.value = 'en';
       select.dispatchEvent(new Event('change'));
-    } else {
-      location.reload();
     }
+    setTimeout(function() {
+      if (!document.documentElement.classList.contains('translated-ltr')) {
+        location.reload();
+      }
+    }, 500);
   } else {
     document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+    document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; domain=" + domain + "; path=/;";
     document.cookie = "googtrans=/ar/ar; path=/";
     if (select) {
       select.value = 'ar';
       select.dispatchEvent(new Event('change'));
-    } else {
-      location.reload();
     }
+    setTimeout(function() {
+      location.reload();
+    }, 300);
   }
   updateButtonText();
 }
