@@ -11,7 +11,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="referrer" content="no-referrer">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 </head>
 
 <body>
@@ -23,7 +23,7 @@
 :root {
     --main-green: #2d6a4f;
     --light-green: #d8f3dc;
-    --accent: #ff9f1c;
+    --accent: #ff9f1c;<meta name="referrer" content="strict-origin-when-cross-origin">
     --bg: #f0f2f5;
 }
 
@@ -751,59 +751,6 @@ if ('serviceWorker' in navigator) {
 </div>
   <!-- نهاية إعلان البانر السفلي -->
    <script data-cfasync="false" src="https://bauval.org/14/fe029b51f1a8c582f365b89a55bbdd0a"></script>
-<!-- زر تبديل اللغة الفوري (عربي / إنجليزي) -->
-<button id="langToggleBtn" onclick="toggleLanguage()" class="notranslate" style="position: fixed; bottom: 75px; left: 15px; z-index: 9999; background: #2d6a4f; color: #ffffff; border: none; padding: 8px 16px; border-radius: 25px; font-weight: bold; font-size: 14px; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.2);">
-  🌐 English
-</button>
-
-<div id="google_translate_element" style="position: fixed; left: -9999px; top: -9999px;"></div>
-
-<script type="text/javascript">
-function googleTranslateElementInit() {
-  new google.translate.TranslateElement({
-    pageLanguage: 'ar',
-    includedLanguages: 'en,ar',
-    autoDisplay: false
-  }, 'google_translate_element');
-}
-
-function toggleLanguage() {
-  var isEnglish = document.cookie.indexOf('googtrans=/ar/en') !== -1;
-  var select = document.querySelector('.goog-te-combo');
-  
-  if (!isEnglish) {
-    document.cookie = "googtrans=/ar/en; path=/";
-    if (select) {
-      select.value = 'en';
-      select.dispatchEvent(new Event('change'));
-    } else {
-      location.reload();
-    }
-  } else {
-    document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
-    document.cookie = "googtrans=/ar/ar; path=/";
-    if (select) {
-      select.value = 'ar';
-      select.dispatchEvent(new Event('change'));
-    } else {
-      location.reload();
-    }
-  }
-  updateButtonText();
-}
-
-function updateButtonText() {
-  var btn = document.getElementById('langToggleBtn');
-  var isEnglish = document.cookie.indexOf('googtrans=/ar/en') !== -1;
-  if (btn) {
-    btn.innerHTML = isEnglish ? '🌐 عربي' : '🌐 English';
-  }
-}
-
-window.addEventListener('load', updateButtonText);
-</script>
-
-</script>
 
 </body>
 </html>
