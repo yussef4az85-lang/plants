@@ -12,10 +12,25 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
  <meta name="referrer" content="strict-origin-when-cross-origin">
-</head>
 
+
+</head>
+ 
 <body>
     <style>
+        /* إخفاء شريط جوجل العلوي ومنع إزاحة الصفحة */
+.goog-te-banner-frame.skiptranslate,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+iframe.skiptranslate {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+}
+
+body {
+  top: 0px !important;
+  position: static !important;
+}
 * {
     box-sizing: border-box; /* يمنع خروج العناصر عن عرض الشاشة بسبب الـ padding */
 }
