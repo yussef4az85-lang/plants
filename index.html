@@ -65,6 +65,15 @@ body {
     font-family: 'Cairo', sans-serif;
 }
 
+  /* إخفاء شريط جوجل العلوي ومنع إزاحة الصفحة للأسفل */
+  .goog-te-banner-frame.skiptranslate, 
+  iframe.skiptranslate {
+    display: none !important;
+  }
+  body {
+    top: 0px !important;
+  }
+
 .filter-bar {
     display: flex;
     justify-content: center;
