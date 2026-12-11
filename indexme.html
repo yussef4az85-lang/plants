@@ -64,22 +64,35 @@ body {
     max-width: 100%; /* يمنع تخطي عرض الشاشة على الموبايل */
     font-family: 'Cairo', sans-serif;
 }
- /* إخفاء شريط جوجل العلوي ومنع إزاحة الصفحة للأسفل */
-  .goog-te-banner-frame.skiptranslate, 
-  iframe.skiptranslate {
+
+  #google_translate_element {
+    position: fixed;
+    bottom: 20px; /* اجعلها 75px في ملف index.html ليكون فوق الإعلان */
+    left: 15px;
+    z-index: 9999;
+  }
+  .goog-te-gadget {
+    font-size: 0 !important;
+  }
+  .goog-te-gadget .goog-te-combo {
+    background-color: #2d6a4f !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 25px !important;
+    padding: 10px 18px !important;
+    font-size: 14px !important;
+    font-weight: bold !important;
+    cursor: pointer !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2) !important;
+    outline: none !important;
+    -webkit-appearance: none !important;
+    appearance: none !important;
+  }
+  .goog-te-gadget span, .goog-logo-link {
     display: none !important;
   }
-  body {
-    top: 0px !important;
-  }
 
-.filter-bar {
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-    padding: 20px;
-    flex-wrap: wrap;
-}
+
 
 
 .filter-btn {
@@ -677,11 +690,8 @@ if ('serviceWorker' in navigator) {
     
   </script>
 <!-- زر تبديل اللغة الفوري (عربي / إنجليزي) -->
-<button id="langToggleBtn" onclick="toggleLanguage()" class="notranslate" style="position: fixed; bottom: 20px; left: 15px; z-index: 9999; background: #2d6a4f; color: #ffffff; border: none; padding: 8px 16px; border-radius: 25px; font-weight: bold; font-size: 14px; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.2);">
-  🌐 English
-</button>
 
-<div id="google_translate_element" style="position: fixed; left: -9999px; top: -9999px;"></div>
+<div id="google_translate_element"></div>
 
 <script type="text/javascript">
 function googleTranslateElementInit() {
@@ -691,51 +701,8 @@ function googleTranslateElementInit() {
     autoDisplay: false
   }, 'google_translate_element');
 }
-
-function toggleLanguage() {
-  var isEnglish = document.cookie.indexOf('googtrans=/ar/en') !== -1;
-  var select = document.querySelector('.goog-te-combo');
-  var domain = window.location.hostname;
-
-  if (!isEnglish) {
-    document.cookie = "googtrans=/ar/en; path=/";
-    document.cookie = "googtrans=/ar/en; domain=" + domain + "; path=/";
-    if (select) {
-      select.value = 'en';
-      select.dispatchEvent(new Event('change'));
-    }
-    setTimeout(function() {
-      if (!document.documentElement.classList.contains('translated-ltr')) {
-        location.reload();
-      }
-    }, 500);
-  } else {
-    document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
-    document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; domain=" + domain + "; path=/;";
-    document.cookie = "googtrans=/ar/ar; path=/";
-    if (select) {
-      select.value = 'ar';
-      select.dispatchEvent(new Event('change'));
-    }
-    setTimeout(function() {
-      location.reload();
-    }, 300);
-  }
-  updateButtonText();
-}
-
-
-function updateButtonText() {
-  var btn = document.getElementById('langToggleBtn');
-  var isEnglish = document.cookie.indexOf('googtrans=/ar/en') !== -1;
-  if (btn) {
-    btn.innerHTML = isEnglish ? '🌐 عربي' : '🌐 English';
-  }
-}
-
-window.addEventListener('load', updateButtonText);
 </script>
-<script type="text/javascript" src="https://google.com"></script>
+<script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
   
 </body>
