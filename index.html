@@ -871,6 +871,58 @@ function googleTranslateElementInit() {
 
 </script>
 <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+<!-- تذييل الصفحات القانونية لقبول جوجل أدسنس -->
+<footer style="text-align: center; padding: 20px; margin-top: 40px; background: #f4f7f5; border-top: 1px solid #ddd; font-family: inherit;">
+  <p style="margin-bottom: 10px; color: #333;">جميع الحقوق محفوظة © 2026 - موسوعة نبتتك الزراعية</p>
+  <div style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
+    <button onclick="openLegalModal('about')" style="background: none; border: none; color: #2e7d32; cursor: pointer; text-decoration: underline; font-size: 15px;">من نحن</button>
+    <button onclick="openLegalModal('privacy')" style="background: none; border: none; color: #2e7d32; cursor: pointer; text-decoration: underline; font-size: 15px;">سياسة الخصوصية</button>
+    <button onclick="openLegalModal('contact')" style="background: none; border: none; color: #2e7d32; cursor: pointer; text-decoration: underline; font-size: 15px;">اتصل بنا</button>
+  </div>
+</footer>
+
+<!-- نافذة عرض المحتوى القانوني -->
+<div id="legalModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 9999; align-items: center; justify-content: center; padding: 15px;">
+  <div style="background: #fff; max-width: 600px; width: 100%; border-radius: 12px; padding: 25px; max-height: 80vh; overflow-y: auto; position: relative; direction: rtl; text-align: right;">
+    <button onclick="closeLegalModal()" style="position: absolute; top: 15px; left: 15px; background: #eee; border: none; border-radius: 50%; width: 32px; height: 32px; cursor: pointer; font-weight: bold;">✕</button>
+    <div id="legalModalContent" style="line-height: 1.8; color: #333;"></div>
+  </div>
+</div>
+
+<script>
+  const legalTexts = {
+    about: `
+      <h2 style="color: #2e7d32; margin-bottom: 10px;">من نحن</h2>
+      <p><strong>موسوعة نبتتك</strong> هي منصة تعليمية وتثقيفية عربية متخصصة في عالم النباتات المنزلية والخارجية والزراعة الحديثة.</p>
+      <p>نهدف إلى تبسيط المعلومات الزراعية وتقديم أدلة عملية دقيقة تشمل طرق الري، الإضاءة المناسبة، اختيار التربة، مواعيد الزراعة، والوقاية من الأمراض، لمساعدة الهواة والمبتدئين في الوطن العربي على العناية بنباتاتهم بنجاح.</p>
+    `,
+    privacy: `
+      <h2 style="color: #2e7d32; margin-bottom: 10px;">سياسة الخصوصية</h2>
+      <p>نحن في <strong>موسوعة نبتتك</strong> نحترم خصوصية زوارنا ونلتزم بحمايتها. توضح هذه الوثيقة أنواع المعلومات التي يتم جمعها واستخدامها:</p>
+      <ul>
+        <li><strong>ملفات تعريف الارتباط (Cookies):</strong> نستخدم ملفات تعريف الارتباط لتحسين تجربة التصفح وحفظ تفضيلات المستخدم.</li>
+        <li><strong>إعلانات Google AdSense:</strong> قد تستخدم شركة Google بصفتها مورداً خارجياً ملفات تعريف الارتباط (مثل ملف DART) لعرض الإعلانات بناءً على زيارات المستخدم لموقعنا ومواقع أخرى على الإنترنت.</li>
+        <li><strong>روابط التسويق بالعمولة:</strong> يشارك الموقع في برامج تسويق بالعمولة (مثل برنامج شركاء أمازون) لتوفير ترشيحات لأدوات ومستلزمات الزراعة دون أي تكلفة إضافية على المستخدم.</li>
+      </ul>
+    `,
+    contact: `
+      <h2 style="color: #2e7d32; margin-bottom: 10px;">اتصل بنا</h2>
+      <p>يسعدنا تواصلكم معنا للإجابة عن استفساراتكم الزراعية أو استقبال اقتراحاتكم لتطوير الموسوعة:</p>
+      <p><strong>البريد الإلكتروني:</strong> yussef4az85@gmail.com</p>
+      <p><strong>حسابنا على إنستجرام:</strong> @nabtatak.plants</p>
+      <p>نحرص على الرد على جميع الرسائل خلال 24 إلى 48 ساعة.</p>
+    `
+  };
+
+  function openLegalModal(type) {
+    document.getElementById('legalModalContent').innerHTML = legalTexts[type];
+    document.getElementById('legalModal').style.display = 'flex';
+  }
+
+  function closeLegalModal() {
+    document.getElementById('legalModal').style.display = 'none';
+  }
+</script>
 
 
 </body>
