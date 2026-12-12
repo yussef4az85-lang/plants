@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The Great Plant Encyclopedia | موسوعة النباتات الكبرى</title>
-  
+  <title>موسوعة النباتات الكبرى</title>
   <link href="https://googleapis.com" rel="stylesheet">
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="ios/180.png">
@@ -13,7 +12,6 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="p:domain_verify" content="db2658bc2e4434804fd1a9431ad8e631"/>
 </head>
 
 <body>
@@ -743,21 +741,45 @@ function showModal(p, img) {
         </div>
         <button onclick="window.print()" style="margin-top:20px; padding:10px; width:100%; cursor:pointer; background:var(--main-green); color:white; border:none; border-radius:10px; font-family:'Cairo',sans-serif; font-weight:bold;">تحميل دليل العناية (PDF)</button>
     `;
-           const amzDomain = "https:" + "//www.amazon.eg";
-    const amzTag = "nabtatak-21";
+         // تحديد المتجر والمعرف تلقائياً حسب موقع الزائر
+        const isEgypt = Intl.DateTimeFormat().resolvedOptions().timeZone === "Africa/Cairo";
+        const amzDomain = isEgypt ? "https://amazon.eg" : "https://amazon.com";
+        const amzTag = isEgypt ? "nabtatak-21" : "nabtatak-20";
 
-    const seedBtn = document.getElementById('buyPlantSeedBtn');
-    if (seedBtn && p) {
-        const searchName = p.en ? p.en : p.name;
-        seedBtn.href = amzDomain + "/s?k=" + encodeURIComponent(searchName + " seeds plant") + "&tag=" + amzTag;
-        seedBtn.textContent = "🌱 اشترِ بذور أو شتلات " + p.name;
-    }
+               const seedBtn = document.getElementById('buyPlantSeedBtn');
+        if (seedBtn && p) {
+            const searchName = p.en ? p.en : p.name;
+            seedBtn.href = amzDomain + "/s?k=" + encodeURIComponent(searchName + " plant") + "&tag=" + amzTag;
+            seedBtn.textContent = isEgypt 
+                ? "🌱 اشترِ بذور أو شتلات " + p.name 
+                : "🌱 Buy " + searchName + " Seeds or Plants";
+        }
 
-    document.getElementById('btnNpkSmall').href = amzDomain + "/s?k=NPK+20+20+20+fertilizer+100g&tag=" + amzTag;
-    document.getElementById('btnNpkLarge').href = amzDomain + "/dp/B097QLGNXW?tag=" + amzTag;
-    document.getElementById('btnSoil').href = amzDomain + "/s?k=peat+moss+potting+soil&tag=" + amzTag;
-    document.getElementById('btnTools').href = amzDomain + "/s?k=gardening+tools+set&tag=" + amzTag;
-    document.getElementById('btnMoisture').href = amzDomain + "/s?k=soil+moisture+meter&tag=" + amzTag;
+        const btnNpkSmall = document.getElementById('btnNpkSmall');
+        btnNpkSmall.href = amzDomain + "/s?k=NPK+20+20+20+fertilizer+100g&tag=" + amzTag;
+        btnNpkSmall.textContent = isEgypt ? "🌱 سماد NPK (عبوة صغيرة)" : "🌱 NPK Fertilizer (Small)";
+
+        const btnNpkLarge = document.getElementById('btnNpkLarge');
+        btnNpkLarge.href = isEgypt 
+            ? amzDomain + "/dp/B097QLGNXW?tag=" + amzTag 
+            : amzDomain + "/s?k=NPK+20+20+20+fertilizer+1kg&tag=" + amzTag;
+        btnNpkLarge.textContent = isEgypt ? "🌿 سماد NPK (1 كجم)" : "🌿 NPK Fertilizer (1 kg)";
+
+        const btnSoil = document.getElementById('btnSoil');
+        btnSoil.href = amzDomain + "/s?k=peat+moss+potting+soil&tag=" + amzTag;
+        btnSoil.textContent = isEgypt ? "🪴 تربة زراعية مخصبة" : "🪴 Enriched Potting Soil";
+
+        const btnTools = document.getElementById('btnTools');
+        btnTools.href = amzDomain + "/s?k=gardening+tools+set&tag=" + amzTag;
+        btnTools.textContent = isEgypt ? "🛠 طقم أدوات زراعة" : "🛠 Gardening Tools Set";
+
+        const btnMoisture = document.getElementById('btnMoisture');
+        btnMoisture.href = amzDomain + "/s?k=soil+moisture+meter&tag=" + amzTag;
+        btnMoisture.textContent = isEgypt ? "💧 جهاز قياس رطوبة التربة" : "💧 Soil Moisture Meter";
+         const suppliesToggleBtn = document.querySelector('[onclick*="careSuppliesBox"]');
+        if (suppliesToggleBtn) {
+            suppliesToggleBtn.textContent = isEgypt ? "🧰 تصفح مستلزمات وأدوات الرعاية ▾" : "🧰 Browse Care Supplies & Tools ▾";
+        }
 
     const suppliesBox = document.getElementById('careSuppliesBox');
     if (suppliesBox) {
@@ -800,6 +822,7 @@ if ('serviceWorker' in navigator) {
 
     displayPlants();
   </script>
+
 
   <!-- بداية إعلان البانر السفلي للهواتف -->
   <div id="bottomAdBanner" style="position: fixed; bottom: 0; left: 0; width: 100%; background: rgba(255, 255, 255, 0.95); box-shadow: 0 -2px 10px rgba(0,0,0,0.1); z-index: 9999; display: flex; justify-content: center; align-items: center; padding: 5px 0;">

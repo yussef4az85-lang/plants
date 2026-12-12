@@ -1,4 +1,4 @@
-const CACHE_NAME = 'plants-guide-v7';
+const CACHE_NAME = 'plants-guide-v8';
 
 const ASSETS_TO_CACHE = [
   './',
