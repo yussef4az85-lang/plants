@@ -80,7 +80,149 @@ body {
   margin: 20px auto !important;
   width: 100% !important;
 }
- 
+ /* حاوية قسم الشراء الاحترافية */
+.pro-store-section {
+  background: linear-gradient(180deg, #f4f9f5 0%, #ffffff 100%);
+  border: 1.5px solid #d1e5d6;
+  border-radius: 18px;
+  padding: 16px;
+  margin-top: 16px;
+  box-shadow: 0 4px 15px rgba(27, 94, 32, 0.06);
+  text-align: right;
+}
+
+.pro-store-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  border-bottom: 1px solid #e5efe7;
+  padding-bottom: 10px;
+}
+
+.pro-store-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: #1b4332;
+}
+
+.pro-store-subtitle {
+  font-size: 11.5px;
+  color: #52796f;
+  background: #e8f3eb;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+/* شبكة المنتجات (عمودان في الهاتف و3 في الكمبيوتر) */
+.pro-products-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+@media (min-width: 600px) {
+  .pro-products-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* بطاقة المنتج الاحترافية */
+.pro-product-card {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid #e2ece5;
+  border-radius: 14px;
+  padding: 14px 10px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+}
+
+.pro-product-card:hover {
+  transform: translateY(-3px);
+  border-color: #2e7d32;
+  box-shadow: 0 8px 18px rgba(46, 125, 50, 0.12);
+}
+
+/* شارة التمييز العلوية */
+.pro-badge {
+  position: absolute;
+  top: -8px;
+  right: 10px;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+}
+
+.badge-hot { background: #ff9900; color: #111; }
+.badge-eco { background: #2e7d32; color: #fff; }
+.badge-pro { background: #0d5c54; color: #fff; }
+
+/* دائرة الأيقونة */
+.pro-icon-box {
+  width: 44px;
+  height: 44px;
+  background: #f0f7f2;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  margin-bottom: 8px;
+  transition: transform 0.2s ease;
+}
+
+.pro-product-card:hover .pro-icon-box {
+  transform: scale(1.1);
+  background: #e1f0e5;
+}
+
+/* اسم المنتج */
+.pro-product-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1f2937;
+  line-height: 1.35;
+  margin-bottom: 4px;
+  min-height: 35px;
+  display: flex;
+  align-items: center;
+}
+
+/* وصف مختصر */
+.pro-product-desc {
+  font-size: 11px;
+  color: #6b7280;
+  margin-bottom: 10px;
+}
+
+/* زر الشراء بلون أمازون */
+.pro-buy-btn {
+  width: 100%;
+  background: linear-gradient(180deg, #ffd814 0%, #f7ca00 100%);
+  border: 1px solid #fcd200;
+  color: #0f1111;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 8px;
+  border-radius: 20px;
+  margin-top: auto;
+  transition: background 0.2s ease;
+}
+
+.pro-product-card:hover .pro-buy-btn {
+  background: #f0b800;
+}
+
 * {
     box-sizing: border-box; /* يمنع خروج العناصر عن عرض الشاشة بسبب الـ padding */
 }
@@ -281,32 +423,127 @@ body {
       <div class="modal-content">
         <span class="close">&times;</span>
         <div id="modalData"></div>
+        <!-- زر الرابط المباشر لـ Adsterra تحت معلومات النبات -->
+<div style="margin-top: 12px; text-align: center;">
+  <a id="adsterraDirectBtn" href="https://asiafilm.org/4/6c1ac30acc78c89e7211b1aec144a4f2" target="_blank" rel="nofollow sponsored noopener" style="display: block; width: 100%; padding: 12px; background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%); color: #ffffff; text-decoration: none; border-radius: 12px; font-weight: 700; font-size: 14.5px; box-shadow: 0 4px 10px rgba(46, 125, 50, 0.2); transition: transform 0.2s ease;">
+    📖 عرض المزيد من أسرار العناية
+  </a>
+</div>
+
 <div style="margin-top: 15px; display: flex; flex-direction: column; gap: 10px;">
     <a id="buyPlantSeedBtn" href="#" target="_blank" rel="nofollow sponsored" style="display: block; background: #FF9900; color: #111; text-align: center; padding: 12px; border-radius: 10px; text-decoration: none; font-weight: bold; font-size: 14px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
         🌱 اشترِ بذور أو شتلات هذه النبتة
     </a>
 
-    <button type="button" onclick="const box = document.getElementById('careSuppliesBox'); box.style.display = box.style.display === 'none' ? 'grid' : 'none';" style="width: 100%; background: #2e7d32; color: #fff; border: none; padding: 12px; border-radius: 10px; font-weight: bold; font-size: 14px; cursor: pointer; font-family: inherit;">
-        🧰 تصفح مستلزمات وأدوات الرعاية ▾
-    </button>
+    <div id="allSuppliesSection" class="pro-store-section">
+  <div class="pro-store-header">
+    <h4 class="pro-store-title">🛒 مستلزمات العناية الموصى بها</h4>
+    <span class="pro-store-subtitle">اشترى الزائرون أيضاً</span>
+  </div>
+  
+  <div class="pro-products-grid">
+    <!-- 1. خليط التربة -->
+    <a id="btnSoil" href="#" target="_blank" rel="nofollow sponsored" class="pro-product-card">
+      <span class="pro-badge badge-hot">الأكثر مبيعاً 🔥</span>
+      <div class="pro-icon-box">🌱</div>
+      <div class="pro-product-name">تربة بيتموس وبيرلايت</div>
+      <div class="pro-product-desc">خليط خفيف وخصب للأصص</div>
+      <span class="pro-buy-btn">عرض السعر على أمازون</span>
+    </a>
 
-    <div id="careSuppliesBox" style="display: none; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 5px; padding: 12px; background: #f8faf8; border-radius: 10px; border: 1px solid #e0e8e0;">
-        <a id="btnNpkSmall" href="#" target="_blank" rel="nofollow sponsored" style="background: #FFA41C; color: #111; text-align: center; padding: 11px 8px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 13px;">
-            🌱 سماد NPK (عبوة صغيرة)
-        </a>
-        <a id="btnNpkLarge" href="#" target="_blank" rel="nofollow sponsored" style="background: #FF9900; color: #111; text-align: center; padding: 11px 8px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 13px;">
-            🌿 سماد NPK (1 كجم)
-        </a>
-        <a id="btnSoil" href="#" target="_blank" rel="nofollow sponsored" style="background: #388e3c; color: #fff; text-align: center; padding: 11px 8px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 13px;">
-            🪴 تربة زراعية مخصبة
-        </a>
-        <a id="btnTools" href="#" target="_blank" rel="nofollow sponsored" style="background: #1b5e20; color: #fff; text-align: center; padding: 11px 8px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 13px;">
-            🛠️ طقم أدوات زراعة
-        </a>
-        <a id="btnMoisture" href="#" target="_blank" rel="nofollow sponsored" style="grid-column: 1 / -1; width: 65%; margin: 0 auto; background: #00695c; color: #fff; text-align: center; padding: 11px 8px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 13px;">
-            💧 جهاز قياس رطوبة التربة
-        </a>
-    </div>
+    <!-- 2. سماد الحديد المخلبي -->
+    <a id="btnBoughtIron" href="#" target="_blank" rel="nofollow sponsored" class="pro-product-card">
+      <span class="pro-badge badge-eco">سعر اقتصادي</span>
+      <div class="pro-icon-box">💧</div>
+      <div class="pro-product-name">سماد حديد مخلبي</div>
+      <div class="pro-product-desc">علاج فوري لاصفرار الأوراق</div>
+      <span class="pro-buy-btn">عرض السعر على أمازون</span>
+    </a>
+
+    <!-- 3. سماد NPK صغير -->
+    <a id="btnNpkSmall" href="#" target="_blank" rel="nofollow sponsored" class="pro-product-card">
+      <div class="pro-icon-box">🌿</div>
+      <div class="pro-product-name">سماد NPK (عبوة صغيرة)</div>
+      <div class="pro-product-desc">تغذية متوازنة للنمو السريع</div>
+      <span class="pro-buy-btn">عرض السعر على أمازون</span>
+    </a>
+
+    <!-- 4. سماد NPK 1 كجم -->
+    <a id="btnNpkLarge" href="#" target="_blank" rel="nofollow sponsored" class="pro-product-card">
+      <span class="pro-badge badge-eco">توفير</span>
+      <div class="pro-icon-box">🌾</div>
+      <div class="pro-product-name">سماد NPK (1 كجم)</div>
+      <div class="pro-product-desc">عبوة اقتصادية للحدائق</div>
+      <span class="pro-buy-btn">عرض السعر على أمازون</span>
+    </a>
+
+    <!-- 5. بخاخ ماء بالضغط -->
+    <a id="btnBoughtSpray" href="#" target="_blank" rel="nofollow sponsored" class="pro-product-card">
+      <span class="pro-badge badge-hot">مطلوب بكثرة</span>
+      <div class="pro-icon-box">💦</div>
+      <div class="pro-product-name">بخاخ ماء بالضغط</div>
+      <div class="pro-product-desc">لترطيب الأوراق الداخلية</div>
+      <span class="pro-buy-btn">عرض السعر على أمازون</span>
+    </a>
+
+    <!-- 6. أصص زرع منزلية -->
+    <a id="btnBoughtPots" href="#" target="_blank" rel="nofollow sponsored" class="pro-product-card">
+      <div class="pro-icon-box">🪴</div>
+      <div class="pro-product-name">أصص زرع بتصريف</div>
+      <div class="pro-product-desc">تحمي الجذور من التعفن</div>
+      <span class="pro-buy-btn">عرض السعر على أمازون</span>
+    </a>
+
+    <!-- 7. إضاءة نمو LED -->
+    <a id="btnGrowLight" href="#" target="_blank" rel="nofollow sponsored" class="pro-product-card">
+      <span class="pro-badge badge-pro">للنباتات الداخلية</span>
+      <div class="pro-icon-box">💡</div>
+      <div class="pro-product-name">إضاءة نمو LED</div>
+      <div class="pro-product-desc">تعوض نقص ضوء الشمس</div>
+      <span class="pro-buy-btn">عرض السعر على أمازون</span>
+    </a>
+
+    <!-- 8. مقص تقليم -->
+    <a id="btnPruningShears" href="#" target="_blank" rel="nofollow sponsored" class="pro-product-card">
+      <div class="pro-icon-box">✂️</div>
+      <div class="pro-product-name">مقص تقليم احترافي</div>
+      <div class="pro-product-desc">لقص الأوراق والأغصان الجافة</div>
+      <span class="pro-buy-btn">عرض السعر على أمازون</span>
+    </a>
+
+    <!-- 9. أحواض بلكونة بحامل -->
+    <a id="btnBalconyPlanter" href="#" target="_blank" rel="nofollow sponsored" class="pro-product-card">
+      <div class="pro-icon-box">🏡</div>
+      <div class="pro-product-name">أحواض بلكونة بحامل</div>
+      <div class="pro-product-desc">لتنسيق الشرفات بمساحة ذكية</div>
+      <span class="pro-buy-btn">عرض السعر على أمازون</span>
+    </a>
+
+    <!-- 10. أصص شتلات -->
+    <a id="btnSeedlingPots" href="#" target="_blank" rel="nofollow sponsored" class="pro-product-card">
+      <div class="pro-icon-box">🌱</div>
+      <div class="pro-product-name">أصص شتلات مع بطاقات</div>
+      <div class="pro-product-desc">مثالية للزراعة من البذور</div>
+      <span class="pro-buy-btn">عرض السعر على أمازون</span>
+    </a>
+
+    <!-- 11. طقم أدوات زراعة -->
+    <a id="btnTools" href="#" target="_blank" rel="nofollow sponsored" class="pro-product-card">
+      <div class="pro-icon-box">🛠️</div>
+      <div class="pro-product-name">طقم أدوات زراعة</div>
+      <div class="pro-product-desc">مجرفة ومخلب لتقليب التربة</div>
+      <span class="pro-buy-btn">عرض السعر على أمازون</span>
+    </a>
+
+    <!-- 12. جهاز قياس رطوبة التربة -->
+    <a id="btnMoisture" href="#" target="_blank" rel="nofollow sponsored" class="pro-product-card">
+      <span class="pro-badge badge-pro">أداة ذكية</span>
+      <div class="pro-icon-box">🌡️</div>
+      <div class="pro-product-name">جهاز قياس رطوبة التربة</div>
+      <div class="pro-product-desc">يمنع الإفراط في الري</div>
+      <span class="pro-buy-btn">عرض السعر على أمازون</span>
+    </a>
+  </div>
 </div>
 
     </div>
@@ -725,6 +962,7 @@ function displayPlants(filterCat = "all", searchTerm = "") {
 function showModal(p, img) {
     const modalData = document.getElementById('modalData');
     const arabicCat = categoryNames[p.cat] || p.cat;
+    
     modalData.innerHTML = `
         <img src="${img}" referrerpolicy="no-referrer" style="width:100%; border-radius:15px; height:250px; object-fit:cover;">
         <h2 style="color:var(--main-green)">${p.name} <small style="font-size:0.8rem; color:#666;">(${p.en})</small></h2>
@@ -755,37 +993,147 @@ function showModal(p, img) {
                 : "🌱 Buy " + searchName + " Seeds or Plants";
         }
 
-        const btnNpkSmall = document.getElementById('btnNpkSmall');
-        btnNpkSmall.href = amzDomain + "/s?k=NPK+20+20+20+fertilizer+100g&tag=" + amzTag;
-        btnNpkSmall.textContent = isEgypt ? "🌱 سماد NPK (عبوة صغيرة)" : "🌱 NPK Fertilizer (Small)";
+          // تحديد لغة العرض الحالية (ar أو en)
+  const currentLang = document.documentElement.lang || (isEgypt ? "ar" : "en");
+ // تحديث نص زر Adsterra المباشر حسب لغة الموقع
+const directAdBtn = document.getElementById('adsterraDirectBtn');
+if (directAdBtn) {
+  directAdBtn.textContent = currentLang === "en" 
+    ? "📖 Read More Care Secrets" 
+    : "📖 عرض المزيد من أسرار العناية";
+}
 
-        const btnNpkLarge = document.getElementById('btnNpkLarge');
-        btnNpkLarge.href = isEgypt 
-            ? amzDomain + "/dp/B097QLGNXW?tag=" + amzTag 
-            : amzDomain + "/s?k=NPK+20+20+20+fertilizer+1kg&tag=" + amzTag;
-        btnNpkLarge.textContent = isEgypt ? "🌿 سماد NPK (1 كجم)" : "🌿 NPK Fertilizer (1 kg)";
+  const buildLink = (keyword) => `${amzDomain}/s?k=${encodeURIComponent(keyword)}&tag=${amzTag}`;
 
-        const btnSoil = document.getElementById('btnSoil');
-        btnSoil.href = amzDomain + "/s?k=peat+moss+potting+soil&tag=" + amzTag;
-        btnSoil.textContent = isEgypt ? "🪴 تربة زراعية مخصبة" : "🪴 Enriched Potting Soil";
+  // تحديث عنوان القسم الرئيسي
+  const sectionTitle = document.querySelector(".pro-store-title");
+  const sectionSub = document.querySelector(".pro-store-subtitle");
+  if (sectionTitle) {
+    sectionTitle.textContent = currentLang === "en" ? "🛒 Recommended Care Supplies" : "🛒 مستلزمات العناية الموصى بها";
+  }
+  if (sectionSub) {
+    sectionSub.textContent = currentLang === "en" ? "Visitors also bought" : "اشترى الزائرون أيضاً";
+  }
 
-        const btnTools = document.getElementById('btnTools');
-        btnTools.href = amzDomain + "/s?k=gardening+tools+set&tag=" + amzTag;
-        btnTools.textContent = isEgypt ? "🛠 طقم أدوات زراعة" : "🛠 Gardening Tools Set";
-
-        const btnMoisture = document.getElementById('btnMoisture');
-        btnMoisture.href = amzDomain + "/s?k=soil+moisture+meter&tag=" + amzTag;
-        btnMoisture.textContent = isEgypt ? "💧 جهاز قياس رطوبة التربة" : "💧 Soil Moisture Meter";
-         const suppliesToggleBtn = document.querySelector('[onclick*="careSuppliesBox"]');
-        if (suppliesToggleBtn) {
-            suppliesToggleBtn.textContent = isEgypt ? "🧰 تصفح مستلزمات وأدوات الرعاية ▾" : "🧰 Browse Care Supplies & Tools ▾";
-        }
-
-    const suppliesBox = document.getElementById('careSuppliesBox');
-    if (suppliesBox) {
-        suppliesBox.style.display = 'none';
+  // قائمة المنتجات الـ 12 (الروابط + الترجمة)
+  const productsData = {
+    btnSoil: {
+      url: buildLink(isEgypt ? "تربة بيتموس للزراعة" : "organic potting soil mix"),
+      nameAr: "تربة بيتموس وبيرلايت",
+      nameEn: "Potting Soil & Perlite Mix",
+      descAr: "خليط خفيف وخصب للأصص",
+      descEn: "Light & fertile soil for pots",
+      badgeAr: "الأكثر مبيعاً 🔥",
+      badgeEn: "Best Seller 🔥"
+    },
+    btnBoughtIron: {
+      url: buildLink(isEgypt ? "سماد حديد مخلبي للنباتات" : "chelated iron plant fertilizer"),
+      nameAr: "سماد حديد مخلبي",
+      nameEn: "Chelated Iron Fertilizer",
+      descAr: "علاج فوري لاصفرار الأوراق",
+      descEn: "Fast cure for yellow leaves",
+      badgeAr: "سعر اقتصادي",
+      badgeEn: "Budget Pick"
+    },
+    btnNpkSmall: {
+      url: `${amzDomain}/s?k=NPK+20+20+20+fertilizer+100g&tag=${amzTag}`,
+      nameAr: "سماد NPK (عبوة صغيرة)",
+      nameEn: "NPK Fertilizer (Small)",
+      descAr: "تغذية متوازنة للنمو السريع",
+      descEn: "Balanced nutrition for growth"
+    },
+    btnNpkLarge: {
+      url: isEgypt ? `${amzDomain}/dp/B097QLGNXW?tag=${amzTag}` : `${amzDomain}/s?k=NPK+20+20+20+fertilizer+1kg&tag=${amzTag}`,
+      nameAr: "سماد NPK (1 كجم)",
+      nameEn: "NPK Fertilizer (1 kg)",
+      descAr: "عبوة اقتصادية للحدائق",
+      descEn: "Value pack for gardens",
+      badgeAr: "توفير",
+      badgeEn: "Value"
+    },
+    btnBoughtSpray: {
+      url: buildLink(isEgypt ? "بخاخ ماء بالضغط للنباتات" : "plant mister spray bottle"),
+      nameAr: "بخاخ ماء بالضغط",
+      nameEn: "Pressure Plant Mister",
+      descAr: "لترطيب الأوراق الداخلية",
+      descEn: "For misting indoor leaves",
+      badgeAr: "مطلوب بكثرة",
+      badgeEn: "Popular"
+    },
+    btnBoughtPots: {
+      url: buildLink(isEgypt ? "أصص زرع منزلية" : "indoor plant pots with drainage"),
+      nameAr: "أصص زرع بتصريف",
+      nameEn: "Drainage Plant Pots",
+      descAr: "تحمي الجذور من التعفن",
+      descEn: "Protects roots from rot"
+    },
+    btnGrowLight: {
+      url: buildLink(isEgypt ? "اضاءة نمو النباتات LED" : "LED plant grow light"),
+      nameAr: "إضاءة نمو LED",
+      nameEn: "LED Plant Grow Light",
+      descAr: "تعوض نقص ضوء الشمس",
+      descEn: "Compensates for low sunlight",
+      badgeAr: "للنباتات الداخلية",
+      badgeEn: "Indoor Plants"
+    },
+    btnPruningShears: {
+      url: buildLink(isEgypt ? "مقص تقليم الاشجار والنباتات" : "gardening pruning shears"),
+      nameAr: "مقص تقليم احترافي",
+      nameEn: "Pruning Shears",
+      descAr: "لقص الأوراق والأغصان الجافة",
+      descEn: "For trimming dry leaves"
+    },
+    btnBalconyPlanter: {
+      url: buildLink(isEgypt ? "احواض زرع للبلكونة بحامل" : "railing planter boxes for balcony"),
+      nameAr: "أحواض بلكونة بحامل",
+      nameEn: "Balcony Railing Planters",
+      descAr: "لتنسيق الشرفات بمساحة ذكية",
+      descEn: "Space-saving balcony pots"
+    },
+    btnSeedlingPots: {
+      url: buildLink(isEgypt ? "اصص شتلات بلاستيك" : "seedling starter pots with labels"),
+      nameAr: "أصص شتلات مع بطاقات",
+      nameEn: "Seedling Pots + Labels",
+      descAr: "مثالية للزراعة من البذور",
+      descEn: "Ideal for starting seeds"
+    },
+    btnTools: {
+      url: buildLink(isEgypt ? "طقم أدوات زراعة منزلية" : "indoor gardening tool set"),
+      nameAr: "طقم أدوات زراعة",
+      nameEn: "Gardening Tool Set",
+      descAr: "مجرفة ومخلب لتقليب التربة",
+      descEn: "Trowel & rake for soil care"
+    },
+    btnMoisture: {
+      url: buildLink(isEgypt ? "جهاز قياس رطوبة التربة" : "soil moisture meter"),
+      nameAr: "جهاز قياس رطوبة التربة",
+      nameEn: "Soil Moisture Meter",
+      descAr: "يمنع الإفراط في الري",
+      descEn: "Prevents overwatering",
+      badgeAr: "أداة ذكية",
+      badgeEn: "Smart Tool"
     }
+  };
 
+  // تطبيق الروابط والنصوص داخل كل بطاقة دون حذف التصميم
+  for (const [id, item] of Object.entries(productsData)) {
+    const card = document.getElementById(id);
+    if (!card) continue;
+
+    card.href = item.url;
+
+    const nameEl = card.querySelector(".pro-product-name");
+    const descEl = card.querySelector(".pro-product-desc");
+    const btnEl = card.querySelector(".pro-buy-btn");
+    const badgeEl = card.querySelector(".pro-badge");
+
+    if (nameEl) nameEl.textContent = currentLang === "en" ? item.nameEn : item.nameAr;
+    if (descEl) descEl.textContent = currentLang === "en" ? item.descEn : item.descAr;
+    if (btnEl) btnEl.textContent = currentLang === "en" ? "Check Price on Amazon" : "عرض السعر على أمازون";
+    if (badgeEl && item.badgeAr) {
+      badgeEl.textContent = currentLang === "en" ? item.badgeEn : item.badgeAr;
+    }
+  }
 
     modal.style.display = "block";
 }
