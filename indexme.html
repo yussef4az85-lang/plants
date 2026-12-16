@@ -11,14 +11,60 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
- <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <!-- تحسينات محركات البحث SEO -->
+<meta name="description" content="موسوعة النباتات الكبرى (نبتتك): دليلك الشامل للعناية بأكثر من 240 نباتاً منزلياً وخارجياً، تشخيص أمراض النباتات، علاج اصفرار الأوراق، وجداول الري والتسميد.">
+<meta name="keywords" content="عناية بالنباتات, نباتات منزلية, نباتات زينة, علاج اصفرار الأوراق, تسميد النباتات, زراعة منزلية, موسوعة النباتات">
+<meta name="author" content="موسوعة النباتات الكبرى">
+<meta name="robots" content="index, follow">
 
+<!-- بطاقة المشاركة الاحترافية لفيسبوك وواتساب (Open Graph) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="موسوعة النباتات الكبرى - نبتتك">
+<meta property="og:title" content="🌿 موسوعة النباتات الكبرى | دليلك الشامل للعناية بالنباتات وتشخيص أمراضها">
+<meta property="og:description" content="اكتشف طرق الري والإضاءة والتسميد وعلاج الأمراض لأكثر من 240 نباتاً مع ترشيح أفضل المستلزمات الزراعية.">
+<meta property="og:url" content="https://yussef4az85-lang.github.io/plants/">
+<meta property="og:image" content="https://unsplash.com">
+
+<!-- بطاقة المشاركة لمنصة إكس (Twitter / X) و Pinterest -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="🌿 موسوعة النباتات الكبرى | دليلك الشامل للعناية بالنباتات">
+<meta name="twitter:description" content="دليل متكامل للعناية بالنباتات المنزلية والخارجية وعلاج مشاكلها خطوة بخطوة.">
+<meta name="twitter:image" content="https://unsplash.com">
 
 </head>
- 
+
 <body>
     <style>
-        /* إخفاء شريط جوجل العلوي ومنع إزاحة الصفحة */
+        /* 1. وضع زر الترجمة فوق الإعلان السفلي */
+#google_translate_element {
+  position: fixed;
+  bottom: 75px;
+  left: 15px;
+  z-index: 9999;
+}
+.goog-te-gadget {
+  font-size: 0 !important;
+}
+.goog-te-gadget .goog-te-combo {
+  background-color: #2d6a4f !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 25px !important;
+  padding: 10px 18px !important;
+  font-size: 14px !important;
+  font-weight: bold !important;
+  cursor: pointer !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2) !important;
+  outline: none !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+}
+.goog-te-gadget span, .goog-logo-link {
+  display: none !important;
+}
+
+/* 2. إخفاء شريط جوجل العلوي ومنع إزاحة الصفحة */
 .goog-te-banner-frame.skiptranslate,
 .VIpgJd-ZVi9od-ORHb-OEVmcd,
 iframe.skiptranslate {
@@ -26,11 +72,177 @@ iframe.skiptranslate {
   visibility: hidden !important;
   height: 0 !important;
 }
-
 body {
   top: 0px !important;
   position: static !important;
 }
+
+/* 3. إخفاء نافذة الترجمة المنبثقة وتظليل النصوص عند اللمس */
+#goog-gt-tt,
+.goog-te-balloon-frame,
+.VIpgJd-ZVi9od-aZ2wEe-wOHMyf,
+.VIpgJd-yAWNEb-L7lbkb {
+  display: none !important;
+  visibility: hidden !important;
+}
+.goog-text-highlight {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* 4. تثبيت أزرار الفلترة في المنتصف */
+.filters, .filter-container, .filter-buttons, div:has(> .filter-btn) {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin: 20px auto !important;
+  width: 100% !important;
+}
+ /* حاوية قسم الشراء الاحترافية */
+.pro-store-section {
+  background: linear-gradient(180deg, #f4f9f5 0%, #ffffff 100%);
+  border: 1.5px solid #d1e5d6;
+  border-radius: 18px;
+  padding: 16px;
+  margin-top: 16px;
+  box-shadow: 0 4px 15px rgba(27, 94, 32, 0.06);
+  text-align: right;
+}
+
+.pro-store-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  border-bottom: 1px solid #e5efe7;
+  padding-bottom: 10px;
+}
+
+.pro-store-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: #1b4332;
+}
+
+.pro-store-subtitle {
+  font-size: 11.5px;
+  color: #52796f;
+  background: #e8f3eb;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+/* شبكة المنتجات (عمودان في الهاتف و3 في الكمبيوتر) */
+.pro-products-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+@media (min-width: 600px) {
+  .pro-products-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* بطاقة المنتج الاحترافية */
+.pro-product-card {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid #e2ece5;
+  border-radius: 14px;
+  padding: 14px 10px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+}
+
+.pro-product-card:hover {
+  transform: translateY(-3px);
+  border-color: #2e7d32;
+  box-shadow: 0 8px 18px rgba(46, 125, 50, 0.12);
+}
+
+/* شارة التمييز العلوية */
+.pro-badge {
+  position: absolute;
+  top: -8px;
+  right: 10px;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+}
+
+.badge-hot { background: #ff9900; color: #111; }
+.badge-eco { background: #2e7d32; color: #fff; }
+.badge-pro { background: #0d5c54; color: #fff; }
+
+/* دائرة الأيقونة */
+.pro-icon-box {
+  width: 44px;
+  height: 44px;
+  background: #f0f7f2;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  margin-bottom: 8px;
+  transition: transform 0.2s ease;
+}
+
+.pro-product-card:hover .pro-icon-box {
+  transform: scale(1.1);
+  background: #e1f0e5;
+}
+
+/* اسم المنتج */
+.pro-product-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1f2937;
+  line-height: 1.35;
+  margin-bottom: 4px;
+  min-height: 35px;
+  display: flex;
+  align-items: center;
+}
+
+/* وصف مختصر */
+.pro-product-desc {
+  font-size: 11px;
+  color: #6b7280;
+  margin-bottom: 10px;
+}
+
+/* زر الشراء بلون أمازون */
+.pro-buy-btn {
+  width: 100%;
+  background: linear-gradient(180deg, #ffd814 0%, #f7ca00 100%);
+  border: 1px solid #fcd200;
+  color: #0f1111;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 8px;
+  border-radius: 20px;
+  margin-top: auto;
+  transition: background 0.2s ease;
+}
+
+.pro-product-card:hover .pro-buy-btn {
+  background: #f0b800;
+}
+
 * {
     box-sizing: border-box; /* يمنع خروج العناصر عن عرض الشاشة بسبب الـ padding */
 }
@@ -80,58 +292,15 @@ body {
     font-family: 'Cairo', sans-serif;
 }
 
-  #google_translate_element {
-    position: fixed;
-    bottom: 20px; /* اجعلها 75px في ملف index.html ليكون فوق الإعلان */
-    left: 15px;
-    z-index: 9999;
-  }
-  .goog-te-gadget {
-    font-size: 0 !important;
-  }
-  .goog-te-gadget .goog-te-combo {
-    background-color: #2d6a4f !important;
-    color: #ffffff !important;
-    border: none !important;
-    border-radius: 25px !important;
-    padding: 10px 18px !important;
-    font-size: 14px !important;
-    font-weight: bold !important;
-    cursor: pointer !important;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.2) !important;
-    outline: none !important;
-    -webkit-appearance: none !important;
-    appearance: none !important;
-  }
-  .goog-te-gadget span, .goog-logo-link {
-    display: none !important;
-  }
+  
 
-/* إعادة توسيط حاوية أزرار الفلترة */
-.filters, .filter-container, .filter-buttons, div:has(> .filter-btn) {
-  display: flex !important;
-  flex-wrap: wrap !important;
-  justify-content: center !important;
-  align-items: center !important;
-  gap: 10px !important;
-  margin: 20px auto !important;
-  width: 100% !important;
+.filter-bar {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 20px;
+    flex-wrap: wrap;
 }
-/* إخفاء نافذة الترجمة المنبثقة عند لمس النصوص أو التمرير عليها */
-#goog-gt-tt,
-.goog-te-balloon-frame,
-.VIpgJd-ZVi9od-aZ2wEe-wOHMyf,
-.VIpgJd-yAWNEb-L7lbkb {
-  display: none !important;
-  visibility: hidden !important;
-}
-
-/* إزالة التظليل الأصفر/الأزرق عن النصوص المترجمة عند اللمس */
-.goog-text-highlight {
-  background-color: transparent !important;
-  box-shadow: none !important;
-}
-
 
 
 .filter-btn {
@@ -231,16 +400,6 @@ body {
         justify-content: center;
     }
 }
-/* تثبيت أزرار الفلترة في المنتصف دائماً في العربي والإنجليزي */
-.categories, .filters, .filter-buttons {
-  display: flex !important;
-  flex-wrap: wrap !important;
-  justify-content: center !important;
-  align-items: center !important;
-  width: 100% !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
-}
 
 </style>
     <nav class="navbar">
@@ -259,20 +418,157 @@ body {
         <button class="filter-btn" data-cat="fruits">فواكه</button>
         <button class="filter-btn" data-cat="flowers">أزهار</button> 
         <button class="filter-btn" data-cat="vegetables">خضراوات </button>
+       <button id="favHeaderBtn" type="button" onclick="showFavoritesList()" style="background: #fff0f3; color: #e11d48; border: 1px solid #fecdd3; padding: 8px 16px; border-radius: 20px; font-weight: 700; cursor: pointer; transition: 0.2s;">
+  ❤️ نباتاتي (<span id="favCountBadge">0</span>)
+</button>
+
+
     </div>
 
     <main class="container">
-      
+        <!-- بداية منطقة الإعلان -->
+<div style="max-width: 900px; margin: 10px auto; text-align: center;">
+
+        <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org"></script>
+  <div id="container-08de19a44ca290d3e6a0e0a8be180e18"></div>
+</div>
+<!-- نهاية منطقة الإعلان -->
+
         <div id="plantsGrid" class="plants-grid">
             <!-- سيتم توليد 100 بطاقة هنا -->
         </div>
         <div id="loader" class="loader">جاري تحميل المزيد من النباتات...</div>
     </main>
+    <footer style="text-align: center; font-size: 12px; color: #666; padding: 15px;">
+    بصفتي شريكاً لأمازون، فإنني أكسب من عمليات الشراء المؤهلة.
+</footer>
+
     <!-- النافذة المنبثقة -->
     <div id="modal" class="modal">
       <div class="modal-content">
         <span class="close">&times;</span>
         <div id="modalData"></div>
+        
+
+<div style="margin-top: 15px; display: flex; flex-direction: column; gap: 10px;">
+    <a id="buyPlantSeedBtn" href="#" target="_blank" rel="nofollow sponsored" style="display: block; background: #FF9900; color: #111; text-align: center; padding: 12px; border-radius: 10px; text-decoration: none; font-weight: bold; font-size: 14px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+        🌱 اشترِ بذور أو شتلات هذه النبتة
+    </a>
+
+    <div id="allSuppliesSection" class="pro-store-section">
+  <div class="pro-store-header">
+    <h4 class="pro-store-title">🛒 مستلزمات العناية الموصى بها</h4>
+    <span class="pro-store-subtitle">اشترى الزائرون أيضاً</span>
+  </div>
+  
+  <div class="pro-products-grid">
+    <!-- 1. خليط التربة -->
+    <a id="btnSoil" href="#" target="_blank" rel="nofollow sponsored" class="pro-product-card">
+      <span class="pro-badge badge-hot">الأكثر مبيعاً 🔥</span>
+      <div class="pro-icon-box">🌱</div>
+      <div class="pro-product-name">تربة بيتموس وبيرلايت</div>
+      <div class="pro-product-desc">خليط خفيف وخصب للأصص</div>
+      <span class="pro-buy-btn">عرض السعر على أمازون</span>
+    </a>
+
+    <!-- 2. سماد الحديد المخلبي -->
+    <a id="btnBoughtIron" href="#" target="_blank" rel="nofollow sponsored" class="pro-product-card">
+      <span class="pro-badge badge-eco">سعر اقتصادي</span>
+      <div class="pro-icon-box">💧</div>
+      <div class="pro-product-name">سماد حديد مخلبي</div>
+      <div class="pro-product-desc">علاج فوري لاصفرار الأوراق</div>
+      <span class="pro-buy-btn">عرض السعر على أمازون</span>
+    </a>
+
+    <!-- 3. سماد NPK صغير -->
+    <a id="btnNpkSmall" href="#" target="_blank" rel="nofollow sponsored" class="pro-product-card">
+      <div class="pro-icon-box">🌿</div>
+      <div class="pro-product-name">سماد NPK (عبوة صغيرة)</div>
+      <div class="pro-product-desc">تغذية متوازنة للنمو السريع</div>
+      <span class="pro-buy-btn">عرض السعر على أمازون</span>
+    </a>
+
+    <!-- 4. سماد NPK 1 كجم -->
+    <a id="btnNpkLarge" href="#" target="_blank" rel="nofollow sponsored" class="pro-product-card">
+      <span class="pro-badge badge-eco">توفير</span>
+      <div class="pro-icon-box">🌾</div>
+      <div class="pro-product-name">سماد NPK (1 كجم)</div>
+      <div class="pro-product-desc">عبوة اقتصادية للحدائق</div>
+      <span class="pro-buy-btn">عرض السعر على أمازون</span>
+    </a>
+
+    <!-- 5. بخاخ ماء بالضغط -->
+    <a id="btnBoughtSpray" href="#" target="_blank" rel="nofollow sponsored" class="pro-product-card">
+      <span class="pro-badge badge-hot">مطلوب بكثرة</span>
+      <div class="pro-icon-box">💦</div>
+      <div class="pro-product-name">بخاخ ماء بالضغط</div>
+      <div class="pro-product-desc">لترطيب الأوراق الداخلية</div>
+      <span class="pro-buy-btn">عرض السعر على أمازون</span>
+    </a>
+
+    <!-- 6. أصص زرع منزلية -->
+    <a id="btnBoughtPots" href="#" target="_blank" rel="nofollow sponsored" class="pro-product-card">
+      <div class="pro-icon-box">🪴</div>
+      <div class="pro-product-name">أصص زرع بتصريف</div>
+      <div class="pro-product-desc">تحمي الجذور من التعفن</div>
+      <span class="pro-buy-btn">عرض السعر على أمازون</span>
+    </a>
+
+    <!-- 7. إضاءة نمو LED -->
+    <a id="btnGrowLight" href="#" target="_blank" rel="nofollow sponsored" class="pro-product-card">
+      <span class="pro-badge badge-pro">للنباتات الداخلية</span>
+      <div class="pro-icon-box">💡</div>
+      <div class="pro-product-name">إضاءة نمو LED</div>
+      <div class="pro-product-desc">تعوض نقص ضوء الشمس</div>
+      <span class="pro-buy-btn">عرض السعر على أمازون</span>
+    </a>
+
+    <!-- 8. مقص تقليم -->
+    <a id="btnPruningShears" href="#" target="_blank" rel="nofollow sponsored" class="pro-product-card">
+      <div class="pro-icon-box">✂️</div>
+      <div class="pro-product-name">مقص تقليم احترافي</div>
+      <div class="pro-product-desc">لقص الأوراق والأغصان الجافة</div>
+      <span class="pro-buy-btn">عرض السعر على أمازون</span>
+    </a>
+
+    <!-- 9. أحواض بلكونة بحامل -->
+    <a id="btnBalconyPlanter" href="#" target="_blank" rel="nofollow sponsored" class="pro-product-card">
+      <div class="pro-icon-box">🏡</div>
+      <div class="pro-product-name">أحواض بلكونة بحامل</div>
+      <div class="pro-product-desc">لتنسيق الشرفات بمساحة ذكية</div>
+      <span class="pro-buy-btn">عرض السعر على أمازون</span>
+    </a>
+
+    <!-- 10. أصص شتلات -->
+    <a id="btnSeedlingPots" href="#" target="_blank" rel="nofollow sponsored" class="pro-product-card">
+      <div class="pro-icon-box">🌱</div>
+      <div class="pro-product-name">أصص شتلات مع بطاقات</div>
+      <div class="pro-product-desc">مثالية للزراعة من البذور</div>
+      <span class="pro-buy-btn">عرض السعر على أمازون</span>
+    </a>
+
+    <!-- 11. طقم أدوات زراعة -->
+    <a id="btnTools" href="#" target="_blank" rel="nofollow sponsored" class="pro-product-card">
+      <div class="pro-icon-box">🛠️</div>
+      <div class="pro-product-name">طقم أدوات زراعة</div>
+      <div class="pro-product-desc">مجرفة ومخلب لتقليب التربة</div>
+      <span class="pro-buy-btn">عرض السعر على أمازون</span>
+    </a>
+
+    <!-- 12. جهاز قياس رطوبة التربة -->
+    <a id="btnMoisture" href="#" target="_blank" rel="nofollow sponsored" class="pro-product-card">
+      <span class="pro-badge badge-pro">أداة ذكية</span>
+      <div class="pro-icon-box">🌡️</div>
+      <div class="pro-product-name">جهاز قياس رطوبة التربة</div>
+      <div class="pro-product-desc">يمنع الإفراط في الري</div>
+      <span class="pro-buy-btn">عرض السعر على أمازون</span>
+    </a>
+  </div>
+</div>
+
+    </div>
+</div>
+
 
         </div>
     </div>
@@ -646,9 +942,18 @@ const imgObserver = new IntersectionObserver((entries, observer) => {
 
 function displayPlants(filterCat = "all", searchTerm = "") {
     grid.innerHTML = "";
-    
+      // إذا كان التصنيف المطلوب ليس "favorites"، أعد زر المفضلة لوضعه الطبيعي فوراً
+  if (filterCat !== "favorites") {
+    isFavoritesOpen = false;
+    const favBtn = document.getElementById("favHeaderBtn");
+    if (favBtn) {
+      favBtn.style.background = "#fff0f3";
+      favBtn.style.color = "#e11d48";
+    }
+  }
+
     const filtered = plantData.filter(p => {
-        const matchesCat = filterCat === "all" || p.cat === filterCat;
+            const matchesCat = filterCat === "all" || (filterCat === "favorites" ? getSavedPlants().includes(p.id) : p.cat === filterCat);
         const term = searchTerm.trim().toLowerCase();
         const matchesSearch = p.name.includes(searchTerm.trim()) || p.en.toLowerCase().includes(term);
         return matchesCat && matchesSearch;
@@ -683,26 +988,416 @@ function displayPlants(filterCat = "all", searchTerm = "") {
     });
 }
 
-function showModal(p, img) {
-    const modalData = document.getElementById('modalData');
-    const arabicCat = categoryNames[p.cat] || p.cat;
-    modalData.innerHTML = `
-        <img src="${img}" referrerpolicy="no-referrer" style="width:100%; border-radius:15px; height:250px; object-fit:cover;">
-        <h2 style="color:var(--main-green)">${p.name} <small style="font-size:0.8rem; color:#666;">(${p.en})</small></h2>
-        <p>${p.desc}</p>
-        <div class="care-info">
-            <div>💧 <b>الري:</b><br>${p.water}</div>
-            <div>☀️ <b>الإضاءة:</b><br>${p.light}</div>
-            <div>🌿 <b>الفئة:</b><br>${arabicCat}</div>
-            <div>🟫 <b>التربة:</b><br>${p.soil}</div>
-            <div>📅 <b>وقت الزراعة:</b><br>${p.plantingTime}</div>
-            <div>🌱 <b>طريقة الزراعة:</b><br>${p.plantingMethod}</div>
-            <div>✨ <b>الاستخدامات:</b><br>${p.uses}</div>
-            <div>🩺 <b>الأمراض والحلول:</b><br>${p.diseasesAndSolutions}</div>
+    function showModal(p, img) {
+  // 1. تحديد بلد الزائر واللغة ورابط المتجر
+  const isEgypt = Intl.DateTimeFormat().resolvedOptions().timeZone === "Africa/Cairo";
+  const amzDomain = isEgypt ? "https://amazon.eg" : "https://amazon.com";
+  const amzTag = isEgypt ? "nabtatak-21" : "nabtatak-20";
+  const currentLang = document.documentElement.lang || (isEgypt ? "ar" : "en");
+  const isEn = currentLang === "en";
+
+  const buildLink = (keyword) => `${amzDomain}/s?k=${encodeURIComponent(keyword)}&tag=${amzTag}`;
+
+  // 2. المولد الذكي لتخصيص معلومات الرعاية والأمراض ونقص العناصر لكل نبتة من الـ 243 نبتة
+  const cat = (p.cat || "").toLowerCase();
+  const isSucculent = cat.includes("succulent") || cat.includes("cactus") || (p.name && (p.name.includes("صبار") || p.name.includes("ألوفيرا")));
+  const isEdible = cat.includes("herb") || cat.includes("veg") || cat.includes("fruit") || (p.uses && (p.uses.includes("طهي") || p.uses.includes("أكل") || p.uses.includes("ثمار") || p.uses.includes("عشبي")));
+
+  const smartDetails = {
+    fertilizing: p.fertilizing || (
+      isSucculent
+        ? `لنبات ${p.name}: يُسمّد بسماد مخصص للصباريات أو NPK مخفف للربع مرة واحدة شهرياً في الربيع والصيف فقط، ويُمنع التسميد في الشتاء.`
+        : isEdible
+        ? `لنبات ${p.name}: يُسمّد بسماد NPK متوازن (20-20-20) أو سماد عضوي سائل كل أسبوعين لدعم النمو الخضري والإثمار في (${p.soil || "التربة الخصبة"}).`
+        : `لنبات ${p.name}: يُسمّد بسماد NPK متوازن (20-20-20) مخفف إلى النصف كل أسبوعين خلال الربيع والصيف، ويُوقف شتاءً.`
+    ),
+    seasonalCare: p.seasonalCare || {
+      springSummer: `موسم النمو النشط لـ ${p.name}: وفّر (${p.light || "إضاءة مناسبة"})، والتزم بجدول الري (${p.water || "بانتظام"}) مع بدء التسميد.`,
+      autumnWinter: `فترة السكون لـ ${p.name}: قلّل معدل الري (${p.water || "المعتاد"}) إلى النصف تقريباً، أوقف التسميد تماماً، واحمِ النبات من الصقيع.`
+    },
+    careTimeline: p.careTimeline || (
+      isEdible
+        ? [
+            `الأسبوع 1-2 (البداية والزراعة في ${p.plantingTime || "الموسم المناسب"}): ازرع في (${p.soil || "تربة جيدة التصريف"}) وحافظ على رطوبة خفيفة دون إغراق.`,
+            `الأسبوع 3-6 (النمو الخضري): وفّر (${p.light || "إضاءة جيدة"}) وابدأ التسميد المتوازن أسبوعياً لتقوية الجذور والأوراق.`,
+            `الأسبوع 7+ (التزهير والحصاد): اقطف الأوراق الخارجية أو الثمار الناضجة لـ ${p.name} بانتظام لتحفيز إنتاج جديد.`
+          ]
+        : [
+            `الأسبوع 1-2 (التأقلم): ضع ${p.name} في (${p.light || "مكان مناسب"}) بعد زراعته في (${p.soil || "تربة خفيفة"}) دون تسميد حتى تستقر الجذور.`,
+            `الشهر 1-3 (النمو والاستقرار): التزم بالري (${p.water || "بانتظام"}) وامسح الأوراق بقطعة مبللة لإزالة الغبار وتنشيط التنفس.`,
+            `الشهر 6+ (التقليم وتجديد التربة): قلّم الأوراق السفلية الجافة، وانقل النبات لأصيص أكبر بـ 2 سم عند امتلاء الجذور.`
+          ]
+    ),
+    commonDiseases: p.commonDiseases || {
+      yellowLeaves: `${p.diseasesAndSolutions ? "ملاحظة خاصة بالنبات: " + p.diseasesAndSolutions + " — " : ""}اصفرار الأوراق السفلية في ${p.name} يشير غالباً إلى مخالفة معدل الري (${p.water || "الموصى به"}) أو نقص الحديد والنيتروجين.`,
+      wiltingDrooping: `ذبول وتساقط أوراق ${p.name} يحدث بسبب العطش الشديد أو تذبذب مواعيد الري أو صدمة نقل الأصيص.`,
+      dryEdges: `جفاف واحتراق حواف أوراق ${p.name} سببه انخفاض الرطوبة الجوية أو تجاوز حد الإضاءة المناسب (${p.light || "غير المباشرة"}).`,
+      rootRot: `أعراض تعفن الجذور: اصفرار مفاجئ مع طراوة قاعدة الساق ورائحة كريهة في (${p.soil || "التربة"}) نتيجة سوء التصريف وكثرة الماء.`,
+      pestsAndFungi: `الفطريات والحشرات (البق الدقيقي، المن، والعنكبوت الأحمر): تظهر كبقع بيضاء قطنية أو خيوط دقيقة أسفل أوراق ${p.name}.`
+    },
+    nutrientDeficiencies: p.nutrientDeficiencies || {
+      nitrogen: `نقص النيتروجين (N) في ${p.name}: شحوب واصفرار يبدأ في الأوراق السفلية القديمة مع بطء واضح في النمو.`,
+      iron: `نقص الحديد (Fe) في ${p.name}: اصفرار الأوراق الحديثة في قمة النبات مع بقاء عروق الورقة خضراء داكنة.`,
+      potassiumPhosphorus: `نقص البوتاسيوم والفوسفور (K & P): احتراق حواف الأوراق باللون البني وضعف التزهير وتكوين الجذور.`,
+      calciumMagnesium: `نقص الكالسيوم والمغنيسيوم (Ca & Mg): تجعد الأوراق الجديدة أو ظهور بقع صفراء بين العروق في الأوراق القديمة.`
+    }
+  };
+
+  // 3. دالة إنشاء زر صغير احترافي لعرض الحل والمنتج الموصى به لكل مشكلة
+  function createInteractiveDiagnosisItem(icon, title, symptomText, solutionSteps, productAr, productEn, queryAr, queryEn) {
+    if (!symptomText) return "";
+    const amzUrl = buildLink(isEgypt ? queryAr : queryEn);
+    const toggleBtnText = isEn ? "💡 View Solution & Recommended Product" : "💡 عرض الحل والمنتج الموصى به";
+    const solutionHeader = isEn ? "✅ How to Fix It:" : "✅ خطوات العلاج:";
+    const productHeader = isEn ? "🛒 Recommended Product:" : "🛒 المنتج المساعد الموصى به:";
+    const productName = isEn ? productEn : productAr;
+    const buyBtnLabel = isEn ? "Check Price on Amazon →" : "اطلبه من أمازون ←";
+
+    return `
+      <div style="background: #ffffff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 10px; margin-bottom: 8px;">
+        <div style="font-size: 13.5px; color: #1f2937; line-height: 1.55;">
+          ${icon} <strong>${title}:</strong> ${symptomText}
         </div>
-        <button onclick="window.print()" style="margin-top:20px; padding:10px; width:100%; cursor:pointer; background:var(--main-green); color:white; border:none; border-radius:10px; font-family:'Cairo',sans-serif; font-weight:bold;">تحميل دليل العناية (PDF)</button>
+        <details style="margin-top: 8px;">
+          <summary style="display: inline-flex; align-items: center; gap: 5px; background: #e8f5e9; color: #1b5e20; border: 1px solid #c8e6c9; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; cursor: pointer; list-style: none;">
+            ${toggleBtnText}
+          </summary>
+          <div style="margin-top: 8px; padding: 10px; background: #f8faf9; border-right: 3px solid #2e7d32; border-radius: 8px; font-size: 13px;">
+            <div style="color: #2d3748; margin-bottom: 8px; line-height: 1.5;">
+              <strong style="color: #1b5e20;">${solutionHeader}</strong> ${solutionSteps}
+            </div>
+            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; background: #ffffff; border: 1px solid #d1e5d6; padding: 8px 10px; border-radius: 8px;">
+              <div>
+                <span style="display: block; font-size: 11px; color: #6b7280;">${productHeader}</span>
+                <strong style="font-size: 13px; color: #111827;">${productName}</strong>
+              </div>
+              <a href="${amzUrl}" target="_blank" rel="nofollow sponsored" style="background: linear-gradient(180deg, #ffd814 0%, #f7ca00 100%); border: 1px solid #fcd200; color: #0f1111; padding: 5px 12px; border-radius: 16px; font-size: 12px; font-weight: 700; text-decoration: none; white-space: nowrap;">
+                ${buyBtnLabel}
+              </a>
+            </div>
+          </div>
+        </details>
+      </div>
     `;
-    modal.style.display = "block";
+  }
+
+  // 4. بناء أقسام الرعاية المتقدمة والأمراض ونقص العناصر
+  const stepsList = smartDetails.careTimeline.map(step => `<li style="margin-bottom: 5px;">${step}</li>`).join("");
+  const d = smartDetails.commonDiseases;
+  const n = smartDetails.nutrientDeficiencies;
+
+  const advancedCareHTML = `
+    <div style="margin-top: 15px; display: flex; flex-direction: column; gap: 10px; text-align: right;">
+      
+      <!-- التسميد والرعاية في فصول السنة -->
+      <details style="background: #f1f8f3; border: 1px solid #cce3d4; border-radius: 12px; padding: 10px 14px;">
+        <summary style="font-weight: 700; color: #1b5e20; cursor: pointer; font-size: 14.5px;">🧪 برنامج التسميد والرعاية في فصول السنة</summary>
+        <div style="margin-top: 8px; font-size: 13.5px; color: #2d3748; line-height: 1.6;">
+          ${createInteractiveDiagnosisItem(
+            "🌱", "جدول التسميد", smartDetails.fertilizing,
+            "التزم بتخفيف السماد لنصف الجرعة الموصى بها على العبوة والري بعد التسميد مباشرة لتجنب حرق الجذور.",
+            "سماد NPK متوازن (20-20-20)", "Balanced NPK Fertilizer (20-20-20)",
+            "سماد NPK متوازن للنباتات", "balanced NPK plant fertilizer"
+          )}
+          <p style="margin: 6px 0;"><strong>☀️ الربيع والصيف:</strong> ${smartDetails.seasonalCare.springSummer}</p>
+          <p style="margin: 6px 0;"><strong>❄️ الخريف والشتاء:</strong> ${smartDetails.seasonalCare.autumnWinter}</p>
+        </div>
+      </details>
+
+      <!-- خطة الرعاية من الزراعة للنضج/الحصاد -->
+      <details style="background: #f1f8f3; border: 1px solid #cce3d4; border-radius: 12px; padding: 10px 14px;">
+        <summary style="font-weight: 700; color: #1b5e20; cursor: pointer; font-size: 14.5px;">📅 خطة الرعاية المتكاملة (من الزراعة للنضج/الحصاد)</summary>
+        <ul style="margin: 8px 0 8px 0; padding-right: 18px; font-size: 13.5px; color: #2d3748; line-height: 1.6;">
+          ${stepsList}
+        </ul>
+        ${createInteractiveDiagnosisItem(
+          "🛠️", "تجهيز مستلزمات المراحل", "تحتاج مراحل النمو المختلفة إلى أدوات تقليب وتهوية وأصص مناسبة لنقل النبات عند كبر حجمه.",
+          "ابدأ بأصص شتلات صغيرة ثم انقل النبات لأصيص أكبر بفتحات تصريف سفلية عند امتلاء الجذور.",
+          "طقم أدوات الزراعة المنزلية وأصص التصريف", "Gardening Tool Set & Pots",
+          "طقم ادوات زراعة منزلية", "indoor gardening tool set"
+        )}
+      </details>
+
+      <!-- دليل تشخيص الأمراض الشائعة -->
+      <details open style="background: #fff9f2; border: 1px solid #f5d6b3; border-radius: 12px; padding: 10px 14px;">
+        <summary style="font-weight: 700; color: #b45309; cursor: pointer; font-size: 14.5px;">🩺 تشخيص الأمراض الشائعة والحلول</summary>
+        <div style="margin-top: 10px;">
+          ${createInteractiveDiagnosisItem(
+            "🟡", "اصفرار الأوراق", d.yellowLeaves,
+            "افحص رطوبة التربة أولاً؛ إذا كانت جافة فالنبات يحتاج لسماد غني بالحديد والنيتروجين لتنشيط الكلوروفيل.",
+            "سماد الحديد المخلبي القابل للذوبان", "Chelated Iron Plant Fertilizer",
+            "سماد حديد مخلبي للنباتات", "chelated iron plant fertilizer"
+          )}
+                   ${createInteractiveDiagnosisItem(
+            "🥀", "ذبول وتساقط الأوراق", d.wiltingDrooping,
+            "انتظم في مواعيد الري وتجنب ترك التربة تجف تماماً أو تغرق بالماء، وافحص رطوبة التربة العميقة قبل السقي.",
+            "جهاز قياس رطوبة التربة الفوري", "Soil Moisture Meter",
+            "جهاز قياس رطوبة التربة", "soil moisture meter"
+          )}
+          ${createInteractiveDiagnosisItem(
+            "🍂", "جفاف واحتراق الحواف", d.dryEdges,
+            "ارفع الرطوبة حول النبات برش الأوراق برذاذ الماء صباحاً، وأبعد الأصيص عن الشمس المباشرة أو أجهزة التكييف.",
+            "بخاخ ماء بالضغط للرذاذ الناعم", "Pressure Plant Mister Bottle",
+            "بخاخ ماء بالضغط للنباتات", "plant mister spray bottle"
+          )}
+          ${createInteractiveDiagnosisItem(
+            "🦠", "أعراض تعفن الجذور", d.rootRot,
+            "أخرج النبات فوراً، قص جميع الجذور البنية اللينة بمقص معقم، وانقله إلى تربة جديدة خفيفة وجيدة التصريف.",
+            "تربة بيتموس وبيرلايت معقمة", "Sterile Peat Moss & Perlite Soil",
+            "تربة بيتموس للزراعة", "organic potting soil mix"
+          )}
+          ${createInteractiveDiagnosisItem(
+            "🐛", "الفطريات والحشرات", d.pestsAndFungi,
+            "اعزل النبات المصاب، امسح الأوراق بقطعة مبللة لإزالة الحشرات، ثم رش الأوراق من الأعلى والأسفل بمبيد عضوي.",
+            "زيت النيم العضوي لمكافحة الآفات والفطريات", "Organic Neem Oil Plant Spray",
+            "زيت النيم للنباتات", "neem oil spray for plants"
+          )}
+        </div>
+      </details>
+
+      <!-- دليل أعراض نقص العناصر الغذائية -->
+      <details style="background: #f0f7ff; border: 1px solid #c2dcf7; border-radius: 12px; padding: 10px 14px;">
+        <summary style="font-weight: 700; color: #1e40af; cursor: pointer; font-size: 14.5px;">🧬 أعراض نقص العناصر الغذائية وعلاجها</summary>
+        <div style="margin-top: 10px;">
+          ${createInteractiveDiagnosisItem(
+            "🌿", "نقص النيتروجين (N)", n.nitrogen,
+            "أضف سماداً غنياً بالنيتروجين في ماء الري كل أسبوعين لتعويض اللون الأخضر وتنشيط نمو الأوراق الجديدة.",
+            "سماد NPK متوازن عالي النيتروجين", "High Nitrogen Plant Fertilizer",
+            "سماد NPK متوازن للنباتات", "high nitrogen plant fertilizer"
+          )}
+          ${createInteractiveDiagnosisItem(
+            "⚡", "نقص الحديد (Fe)", n.iron,
+            "استخدم الحديد المخلبي سقياً للتربة أو رشاً على الأوراق؛ تظهر النتيجة واستعادة اللون الأخضر خلال أيام قليلة.",
+            "سماد الحديد المخلبي (Fe)", "Chelated Iron Fertilizer",
+            "سماد حديد مخلبي للنباتات", "chelated iron fertilizer"
+          )}
+          ${createInteractiveDiagnosisItem(
+            "🌸", "نقص البوتاسيوم والفوسفور (K & P)", n.potassiumPhosphorus,
+            "استخدم سماداً عالي الفوسفور والبوتاسيوم لتقوية الجذور وتحفيز التزهير وعقد الثمار ومنع احتراق الحواف.",
+            "سماد عالي البوتاسيوم والفوسفور", "High Phosphorus & Potassium Fertilizer",
+            "سماد عالي البوتاسيوم للنباتات", "high potassium phosphorus fertilizer"
+          )}
+          ${createInteractiveDiagnosisItem(
+            "🛡️", "نقص الكالسيوم والمغنيسيوم (Ca & Mg)", n.calciumMagnesium,
+            "أضف محلول الكالسيوم والمغنيسيوم مع ماء الري لمنع تجعد القمم النامية وعلاج اصفرار ما بين العروق.",
+            "سماد كالسيوم مغنيسيوم (Cal-Mag)", "Cal-Mag Plant Supplement",
+            "سماد كالسيوم مغنيسيوم للنباتات", "cal mag plant fertilizer"
+          )}
+        </div>
+      </details>
+
+    </div>
+  `;
+// جلب 3 نباتات عشوائية من نفس الفئة
+const similarPlants = plantData
+  .filter(item => item.cat === p.cat && item.id !== p.id)
+  .sort(() => 0.5 - Math.random())
+  .slice(0, 3);
+
+const similarHTML = similarPlants.length ? `
+  <div style="margin-top: 18px; text-align: right; border-top: 1px solid #e2e8f0; padding-top: 12px;">
+    <h4 style="margin: 0 0 10px 0; font-size: 15px; color: #1b5e20;">🌿 نباتات مشابهة قد تهمك:</h4>
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;">
+      ${similarPlants.map(sp => `
+        <div onclick="openPlantById(${sp.id})" style="background: #f8faf8; border: 1px solid #d8e6dc; border-radius: 10px; padding: 8px; text-align: center; cursor: pointer; font-size: 12.5px; font-weight: 700; color: #1f3d2b;">
+          ${sp.name}
+        </div>
+      `).join("")}
+    </div>
+  </div>
+` : "";
+
+  // 5. عرض المحتوى الأساسي + الأقسام الجديدة داخل النافذة المنبثقة
+  modalData.innerHTML = `
+    <img src="${img}" alt="${p.name}" style="width: 100%; max-height: 250px; object-fit: cover; border-radius: 14px; margin-bottom: 12px;">
+    <h2 style="margin: 0 0 4px 0; color: #1b5e20;">${p.name}</h2>
+        <button id="favPlantBtn" onclick="toggleFavoritePlant(${p.id})" style="background: #fff0f3; color: #e11d48; border: 1px solid #fecdd3; padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 700; cursor: pointer; margin-bottom: 10px;">
+      🤍 حفظ في نباتاتي المفضلة
+    </button>
+    <p style="margin: 0 0 12px 0; color: #666; font-style: italic;">${p.en}</p>
+    <p style="line-height: 1.6; color: #333;">${p.desc}</p>
+    
+    <div class="care-info" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 15px; text-align: right;">
+      <div>💧 <b>الري:</b><br>${p.water}</div>
+      <div>☀️ <b>الإضاءة:</b><br>${p.light}</div>
+      <div>🌱 <b>التربة:</b><br>${p.soil}</div>
+      <div>📅 <b>وقت الزراعة:</b><br>${p.plantingTime}</div>
+      <div>🛠️ <b>طريقة الزراعة:</b><br>${p.plantingMethod}</div>
+      <div>✨ <b>الاستخدامات:</b><br>${p.uses}</div>
+      <div style="grid-column: span 2;">🩺 <b>ملاحظات سريعة:</b><br>${p.diseasesAndSolutions}</div>
+    </div>
+
+       ${advancedCareHTML}
+    ${similarHTML}
+
+    <button onclick="window.print()" style="margin-top: 20px; padding: 10px; width: 100%; cursor: pointer; border-radius: 10px; border: 1px solid #ccc; background: #f8f9fa; font-weight: bold;">
+      🖨️ طباعة / حفظ الدليل كـ PDF
+    </button>
+
+    <!-- أزرار المشاركة السريعة لزيادة الزيارات مجاناً -->
+    <div style="display: flex; gap: 8px; margin-top: 15px;">
+        <a href="https://api.whatsapp.com/send?text=${encodeURIComponent(window.location.href)}
+
+" target="_blank" rel="noopener" style="flex: 1; background: #25D366; color: #fff; text-align: center; padding: 10px; border-radius: 10px; text-decoration: none; font-weight: bold; font-size: 13.5px;">
+
+        📲 مشاركة عبر واتساب
+      </a>
+      <a href="https://facebook.com/sharer.php?u=${encodeURIComponent(window.location.href)}" target="_blank" rel="noopener" style="flex: 1; background: #1877F2; color: #fff; text-align: center; padding: 10px; border-radius: 10px; text-decoration: none; font-weight: bold; font-size: 13.5px;">
+
+        📘 مشاركة على فيسبوك
+      </a>
+    </div>
+  `;
+
+
+  // 6. تحديث زر شراء بذور النبتة المحددة
+  const seedBtn = document.getElementById('buyPlantSeedBtn');
+  if (seedBtn && p) {
+    const searchName = isEgypt ? p.name : p.en;
+    seedBtn.href = `${amzDomain}/s?k=${encodeURIComponent(searchName + " plant")}&tag=${amzTag}`;
+    seedBtn.textContent = isEgypt
+      ? `🌱 اشترِ بذور أو شتلات "${p.name}"`
+      : `🌱 Buy "${searchName}" Seeds or Plants`;
+  }
+
+  // 7. تحديث نص زر Adsterra المباشر
+  const directAdBtn = document.getElementById('adsterraDirectBtn');
+  if (directAdBtn) {
+    directAdBtn.textContent = isEn
+      ? "📖 Read More Care Secrets"
+      : "📖 عرض المزيد من أسرار العناية";
+  }
+
+  // 8. تحديث روابط ونصوص بطاقات المتجر الـ 12 في الأسفل
+  const sectionTitle = document.querySelector(".pro-store-title");
+  const sectionSub = document.querySelector(".pro-store-subtitle");
+  if (sectionTitle) {
+    sectionTitle.textContent = isEn ? "🛒 Recommended Care Supplies" : "🛒 مستلزمات العناية الموصى بها";
+  }
+  if (sectionSub) {
+    sectionSub.textContent = isEn ? "Visitors also bought" : "اشترى الزائرون أيضاً";
+  }
+
+  const productsData = {
+    btnSoil: {
+      url: buildLink(isEgypt ? "تربة بيتموس للزراعة" : "organic potting soil mix"),
+      nameAr: "تربة بيتموس وبيرلايت",
+      nameEn: "Potting Soil & Perlite Mix",
+      descAr: "خليط خفيف وخصب للأصص",
+      descEn: "Light & fertile soil for pots",
+      badgeAr: "الأكثر مبيعاً 🔥",
+      badgeEn: "Best Seller 🔥"
+    },
+    btnBoughtIron: {
+      url: buildLink(isEgypt ? "سماد حديد مخلبي للنباتات" : "chelated iron plant fertilizer"),
+      nameAr: "سماد حديد مخلبي",
+      nameEn: "Chelated Iron Fertilizer",
+      descAr: "علاج فوري لاصفرار الأوراق",
+      descEn: "Fast cure for yellow leaves",
+      badgeAr: "سعر اقتصادي",
+      badgeEn: "Budget Pick"
+    },
+    btnNpkSmall: {
+      url: `${amzDomain}/s?k=NPK+20+20+20+fertilizer+100g&tag=${amzTag}`,
+      nameAr: "سماد NPK (عبوة صغيرة)",
+      nameEn: "NPK Fertilizer (Small)",
+      descAr: "تغذية متوازنة للنمو السريع",
+      descEn: "Balanced nutrition for growth"
+    },
+    btnNpkLarge: {
+      url: isEgypt ? `${amzDomain}/dp/B097QLGNXW?tag=${amzTag}` : `${amzDomain}/s?k=NPK+20+20+20+fertilizer+1kg&tag=${amzTag}`,
+      nameAr: "سماد NPK (1 كجم)",
+      nameEn: "NPK Fertilizer (1 kg)",
+      descAr: "عبوة اقتصادية للحدائق",
+      descEn: "Value pack for gardens",
+      badgeAr: "توفير",
+      badgeEn: "Value"
+    },
+    btnBoughtSpray: {
+      url: buildLink(isEgypt ? "بخاخ ماء بالضغط للنباتات" : "plant mister spray bottle"),
+      nameAr: "بخاخ ماء بالضغط",
+      nameEn: "Pressure Plant Mister",
+      descAr: "لترطيب الأوراق الداخلية",
+      descEn: "For misting indoor leaves",
+      badgeAr: "مطلوب بكثرة",
+      badgeEn: "Popular"
+    },
+    btnBoughtPots: {
+      url: buildLink(isEgypt ? "أصص زرع منزلية" : "indoor plant pots with drainage"),
+      nameAr: "أصص زرع بتصريف",
+      nameEn: "Drainage Plant Pots",
+      descAr: "تحمي الجذور من التعفن",
+      descEn: "Protects roots from rot"
+    },
+    btnGrowLight: {
+      url: buildLink(isEgypt ? "اضاءة نمو النباتات LED" : "LED plant grow light"),
+      nameAr: "إضاءة نمو LED",
+      nameEn: "LED Plant Grow Light",
+      descAr: "تعوض نقص ضوء الشمس",
+      descEn: "Compensates for low sunlight",
+      badgeAr: "للنباتات الداخلية",
+      badgeEn: "Indoor Plants"
+    },
+    btnPruningShears: {
+      url: buildLink(isEgypt ? "مقص تقليم الاشجار والنباتات" : "gardening pruning shears"),
+      nameAr: "مقص تقليم احترافي",
+      nameEn: "Pruning Shears",
+      descAr: "لقص الأوراق والأغصان الجافة",
+      descEn: "For trimming dry leaves"
+    },
+    btnBalconyPlanter: {
+      url: buildLink(isEgypt ? "احواض زرع للبلكونة بحامل" : "railing planter boxes for balcony"),
+      nameAr: "أحواض بلكونة بحامل",
+      nameEn: "Balcony Railing Planters",
+      descAr: "لتنسيق الشرفات بمساحة ذكية",
+      descEn: "Space-saving balcony pots"
+    },
+    btnSeedlingPots: {
+      url: buildLink(isEgypt ? "اصص شتلات بلاستيك" : "seedling starter pots with labels"),
+      nameAr: "أصص شتلات مع بطاقات",
+      nameEn: "Seedling Pots + Labels",
+      descAr: "مثالية للزراعة من البذور",
+      descEn: "Ideal for starting seeds"
+    },
+    btnTools: {
+      url: buildLink(isEgypt ? "طقم أدوات زراعة منزلية" : "indoor gardening tool set"),
+      nameAr: "طقم أدوات زراعة",
+      nameEn: "Gardening Tool Set",
+      descAr: "مجرفة ومخلب لتقليب التربة",
+      descEn: "Trowel & rake for soil care"
+    },
+    btnMoisture: {
+      url: buildLink(isEgypt ? "جهاز قياس رطوبة التربة" : "soil moisture meter"),
+      nameAr: "جهاز قياس رطوبة التربة",
+      nameEn: "Soil Moisture Meter",
+      descAr: "يمنع الإفراط في الري",
+      descEn: "Prevents overwatering",
+      badgeAr: "أداة ذكية",
+      badgeEn: "Smart Tool"
+    }
+  };
+
+  for (const [id, item] of Object.entries(productsData)) {
+    const card = document.getElementById(id);
+    if (!card) continue;
+
+    card.href = item.url;
+
+    const nameEl = card.querySelector(".pro-product-name");
+    const descEl = card.querySelector(".pro-product-desc");
+    const btnEl = card.querySelector(".pro-buy-btn");
+    const badgeEl = card.querySelector(".pro-badge");
+
+    if (nameEl) nameEl.textContent = isEn ? item.nameEn : item.nameAr;
+    if (descEl) descEl.textContent = isEn ? item.descEn : item.descAr;
+    if (btnEl) btnEl.textContent = isEn ? "Check Price on Amazon" : "عرض السعر على أمازون";
+    if (badgeEl && item.badgeAr) {
+      badgeEl.textContent = isEn ? item.badgeEn : item.badgeAr;
+    }
+  }
+  updateFavButtonState(p.id);
+
+  modal.style.display = "block";
 }
 
 searchInput.oninput = (e) => displayPlants(document.querySelector('.filter-btn.active').dataset.cat, e.target.value);
@@ -736,8 +1431,56 @@ if ('serviceWorker' in navigator) {
 
 
     displayPlants();
-    
+    // 1. دالة فتح النبات عند الضغط عليه من قسم "نباتات مشابهة قد تهمك"
+function openPlantById(id) {
+  const found = plantData.find(x => x.id === id);
+  if (found) {
+    // محاولة جلب رابط الصورة بنفس طريقة الكروت أو تركها فارغة ليتم جلبها
+    const imgUrl = found.img || "";
+    showModal(found, imgUrl);
+  }
+}
+
+// 2. دوال إدارة قائمة "نباتاتي المفضلة" في ذاكرة متصفح الزائر
+function getSavedPlants() {
+  return JSON.parse(localStorage.getItem("nabtatak_favorites") || "[]");
+}
+
+function updateFavButtonState(plantId) {
+  const btn = document.getElementById("favPlantBtn");
+  if (!btn) return;
+  const saved = getSavedPlants();
+  const isSaved = saved.includes(plantId);
+  btn.innerHTML = isSaved ? "❤️ محفوظ في نباتاتي" : "🤍 حفظ في نباتاتي المفضلة";
+  btn.style.background = isSaved ? "#ffe4e6" : "#fff0f3";
+}
+
+function toggleFavoritePlant(plantId) {
+  let saved = getSavedPlants();
+  if (saved.includes(plantId)) {
+    saved = saved.filter(id => id !== plantId);
+  } else {
+    saved.push(plantId);
+  }
+  localStorage.setItem("nabtatak_favorites", JSON.stringify(saved));
+  updateFavButtonState(plantId);
+   updateFavCountBadge();
+}
+function updateFavCountBadge() {
+  const badge = document.getElementById("favCountBadge");
+  if (badge) badge.textContent = getSavedPlants().length;
+}
+document.addEventListener("DOMContentLoaded", updateFavCountBadge);
+
+// 3. تفعيل زر الصعود السريع للأعلى عند التمرير
+window.addEventListener("scroll", function() {
+  const btn = document.getElementById("scrollTopBtn");
+  if (btn) btn.style.display = window.scrollY > 400 ? "block" : "none";
+});
+
   </script>
+
+
 <!-- زر تبديل اللغة الفوري (عربي / إنجليزي) -->
 
 <div id="google_translate_element"></div>
@@ -749,11 +1492,155 @@ function googleTranslateElementInit() {
     includedLanguages: 'en,ar',
     autoDisplay: false
   }, 'google_translate_element');
+
+  // تغيير أسماء اللغات داخل القائمة لتظهر بالإنجليزية دائماً
+  setInterval(function() {
+    var select = document.querySelector('.goog-te-combo');
+    if (select) {
+      for (var i = 0; i < select.options.length; i++) {
+        if (select.options[i].value === '') select.options[i].text = '🌐 Language';
+        if (select.options[i].value === 'en') select.options[i].text = 'English';
+        if (select.options[i].value === 'ar') select.options[i].text = 'Arabic (عربي)';
+      }
+    }
+  }, 500);
 }
 </script>
-<script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
-  
+</script>
+<script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+<!-- تذييل الصفحات القانونية لقبول جوجل أدسنس -->
+<footer style="text-align: center; padding: 20px; margin-top: 40px; background: #f4f7f5; border-top: 1px solid #ddd; font-family: inherit;">
+  <p style="margin-bottom: 10px; color: #333;">جميع الحقوق محفوظة © 2026 - موسوعة نبتتك الزراعية</p>
+  <div style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
+    <button onclick="openLegalModal('about')" style="background: none; border: none; color: #2e7d32; cursor: pointer; text-decoration: underline; font-size: 15px;">من نحن</button>
+    <button onclick="openLegalModal('privacy')" style="background: none; border: none; color: #2e7d32; cursor: pointer; text-decoration: underline; font-size: 15px;">سياسة الخصوصية</button>
+    <button onclick="openLegalModal('contact')" style="background: none; border: none; color: #2e7d32; cursor: pointer; text-decoration: underline; font-size: 15px;">اتصل بنا</button>
+  </div>
+</footer>
+
+<!-- نافذة عرض المحتوى القانوني -->
+<div id="legalModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 9999; align-items: center; justify-content: center; padding: 15px;">
+  <div style="background: #fff; max-width: 600px; width: 100%; border-radius: 12px; padding: 25px; max-height: 80vh; overflow-y: auto; position: relative; direction: rtl; text-align: right;">
+    <button onclick="closeLegalModal()" style="position: absolute; top: 15px; left: 15px; background: #eee; border: none; border-radius: 50%; width: 32px; height: 32px; cursor: pointer; font-weight: bold;">✕</button>
+    <div id="legalModalContent" style="line-height: 1.8; color: #333;"></div>
+  </div>
+</div>
+
+<script>
+  const legalTexts = {
+    about: `
+      <h2 style="color: #2e7d32; margin-bottom: 10px;">من نحن</h2>
+      <p><strong>موسوعة نبتتك</strong> هي منصة تعليمية وتثقيفية عربية متخصصة في عالم النباتات المنزلية والخارجية والزراعة الحديثة.</p>
+      <p>نهدف إلى تبسيط المعلومات الزراعية وتقديم أدلة عملية دقيقة تشمل طرق الري، الإضاءة المناسبة، اختيار التربة، مواعيد الزراعة، والوقاية من الأمراض، لمساعدة الهواة والمبتدئين في الوطن العربي على العناية بنباتاتهم بنجاح.</p>
+    `,
+    privacy: `
+      <h2 style="color: #2e7d32; margin-bottom: 10px;">سياسة الخصوصية</h2>
+      <p>نحن في <strong>موسوعة نبتتك</strong> نحترم خصوصية زوارنا ونلتزم بحمايتها. توضح هذه الوثيقة أنواع المعلومات التي يتم جمعها واستخدامها:</p>
+      <ul>
+        <li><strong>ملفات تعريف الارتباط (Cookies):</strong> نستخدم ملفات تعريف الارتباط لتحسين تجربة التصفح وحفظ تفضيلات المستخدم.</li>
+        <li><strong>إعلانات Google AdSense:</strong> قد تستخدم شركة Google بصفتها مورداً خارجياً ملفات تعريف الارتباط (مثل ملف DART) لعرض الإعلانات بناءً على زيارات المستخدم لموقعنا ومواقع أخرى على الإنترنت.</li>
+        <li><strong>روابط التسويق بالعمولة:</strong> يشارك الموقع في برامج تسويق بالعمولة (مثل برنامج شركاء أمازون) لتوفير ترشيحات لأدوات ومستلزمات الزراعة دون أي تكلفة إضافية على المستخدم.</li>
+      </ul>
+    `,
+    contact: `
+      <h2 style="color: #2e7d32; margin-bottom: 10px;">اتصل بنا</h2>
+      <p>يسعدنا تواصلكم معنا للإجابة عن استفساراتكم الزراعية أو استقبال اقتراحاتكم لتطوير الموسوعة:</p>
+      <p><strong>البريد الإلكتروني:</strong> yussef4az85@gmail.com</p>
+      <p><strong>حسابنا على إنستجرام:</strong> @nabtatak.plants</p>
+      <p>نحرص على الرد على جميع الرسائل خلال 24 إلى 48 ساعة.</p>
+    `
+  };
+
+  function openLegalModal(type) {
+    document.getElementById('legalModalContent').innerHTML = legalTexts[type];
+    document.getElementById('legalModal').style.display = 'flex';
+  }
+
+  function closeLegalModal() {
+    document.getElementById('legalModal').style.display = 'none';
+  }
+  let isFavoritesOpen = false;
+
+function showFavoritesList() {
+  const favBtn = document.getElementById("favHeaderBtn");
+  const allBtn = document.querySelector('[data-cat="all"], .filter-btn');
+
+  // 1. إذا كانت المفضلة مفتوحة بالفعل -> اخرج منها وعد إلى "الكل"
+  if (isFavoritesOpen) {
+    isFavoritesOpen = false;
+    if (favBtn) {
+      favBtn.style.background = "#fff0f3";
+      favBtn.style.color = "#e11d48";
+    }
+    if (allBtn) allBtn.classList.add("active");
+    if (typeof currentCategory !== "undefined") currentCategory = "all";
+    displayPlants("all", "");
+    return;
+  }
+
+  // 2. التحقق من وجود نباتات محفوظة قبل الفتح
+  const savedIds = getSavedPlants();
+  if (savedIds.length === 0) {
+    alert("قائمة نباتاتك المفضلة فارغة حالياً! افتح أي نبتة واضغط على زر (حفظ في نباتاتي) لإضافتها هنا.");
+    return;
+  }
+
+  // 3. تفعيل وضع المفضلة وتغيير لون الزر ليدل على إمكانية الإغلاق
+  isFavoritesOpen = true;
+  document.querySelectorAll(".filter-btn, [data-cat]").forEach(btn => btn.classList.remove("active"));
+  if (favBtn) {
+    favBtn.style.background = "#e11d48";
+    favBtn.style.color = "#ffffff";
+  }
+
+  const searchBox = document.getElementById("searchInput");
+  if (searchBox) searchBox.value = "";
+
+  displayPlants("favorites", "");
+}
+
+// إعادة ضبط أزرار التصنيفات (الكل، داخلية، خارجية...) للخروج الفوري من المفضلة وعرض القسم المختار
+document.querySelectorAll(".filter-btn").forEach(oldBtn => {
+  const newBtn = oldBtn.cloneNode(true);
+  oldBtn.parentNode.replaceChild(newBtn, oldBtn);
+
+  newBtn.addEventListener("click", function () {
+    // 1. إغلاق حالة المفضلة وإعادة زر "نباتاتي" للونه الطبيعي
+    isFavoritesOpen = false;
+    const favBtn = document.getElementById("favHeaderBtn");
+    if (favBtn) {
+      favBtn.style.background = "#fff0f3";
+      favBtn.style.color = "#e11d48";
+    }
+
+    // 2. تفعيل الزر المضغوط وعرض تصنيفه فوراً
+    document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+    this.classList.add("active");
+
+    const selectedCat = this.getAttribute("data-cat") || "all";
+    const searchBox = document.getElementById("searchInput");
+    const searchVal = searchBox ? searchBox.value : "";
+
+    displayPlants(selectedCat, searchVal);
+  });
+});
+window.openPlantById = function(id) {
+  const found = plantData.find(x => x.id === id);
+  if (found) {
+    const cachedImg = (typeof imageCache !== "undefined" && imageCache[found.en]) ? imageCache[found.en] : (found.img || "");
+    showModal(found, cachedImg);
+  }
+};
+
+
+</script>
+<!-- زر الصعود السريع للأعلى -->
+<button id="scrollTopBtn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" style="display: none; position: fixed; bottom: 75px; left: 18px; z-index: 999; width: 42px; height: 42px; border-radius: 50%; background: #2e7d32; color: #fff; border: none; font-size: 18px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2);">
+  ⬆️
+</button>
+
+
 </body>
 </html>
 
