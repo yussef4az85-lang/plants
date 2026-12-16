@@ -418,9 +418,10 @@ body {
         <button class="filter-btn" data-cat="fruits">فواكه</button>
         <button class="filter-btn" data-cat="flowers">أزهار</button> 
         <button class="filter-btn" data-cat="vegetables">خضراوات </button>
-        <button type="button" onclick="showFavoritesList()" style="background: #fff0f3; color: #e11d48; border: 1px solid #fecdd3; padding: 8px 16px; border-radius: 20px; font-weight: 700; cursor: pointer;">
+       <button id="favHeaderBtn" type="button" onclick="showFavoritesList()" style="background: #fff0f3; color: #e11d48; border: 1px solid #fecdd3; padding: 8px 16px; border-radius: 20px; font-weight: 700; cursor: pointer; transition: 0.2s;">
   ❤️ نباتاتي (<span id="favCountBadge">0</span>)
 </button>
+
 
     </div>
 
@@ -1568,22 +1569,58 @@ function googleTranslateElementInit() {
   function closeLegalModal() {
     document.getElementById('legalModal').style.display = 'none';
   }
-  function showFavoritesList() {
+  let isFavoritesOpen = false;
+
+function showFavoritesList() {
+  const favBtn = document.getElementById("favHeaderBtn");
+  const allBtn = document.querySelector('[data-cat="all"], .filter-btn');
+
+  // 1. إذا كانت المفضلة مفتوحة بالفعل -> اخرج منها وعد إلى "الكل"
+  if (isFavoritesOpen) {
+    isFavoritesOpen = false;
+    if (favBtn) {
+      favBtn.style.background = "#fff0f3";
+      favBtn.style.color = "#e11d48";
+    }
+    if (allBtn) allBtn.classList.add("active");
+    if (typeof currentCategory !== "undefined") currentCategory = "all";
+    displayPlants("all", "");
+    return;
+  }
+
+  // 2. التحقق من وجود نباتات محفوظة قبل الفتح
   const savedIds = getSavedPlants();
   if (savedIds.length === 0) {
     alert("قائمة نباتاتك المفضلة فارغة حالياً! افتح أي نبتة واضغط على زر (حفظ في نباتاتي) لإضافتها هنا.");
     return;
   }
-  
-  // إزالة التفعيل النشط (active) عن أزرار التصنيفات الأخرى
-  document.querySelectorAll(".filter-btn").forEach(btn => btn.classList.remove("active"));
-  
-  // تفريغ شريط البحث واستدعاء عرض المفضلة
+
+  // 3. تفعيل وضع المفضلة وتغيير لون الزر ليدل على إمكانية الإغلاق
+  isFavoritesOpen = true;
+  document.querySelectorAll(".filter-btn, [data-cat]").forEach(btn => btn.classList.remove("active"));
+  if (favBtn) {
+    favBtn.style.background = "#e11d48";
+    favBtn.style.color = "#ffffff";
+  }
+
   const searchBox = document.getElementById("searchInput");
   if (searchBox) searchBox.value = "";
-  
+
   displayPlants("favorites", "");
 }
+
+// إعادة ضبط حالة زر المفضلة تلقائياً عند الضغط على أي زر تصنيف آخر (مثل الكل أو داخلية)
+document.addEventListener("click", function (e) {
+  const clickedFilter = e.target.closest(".filter-btn, [data-cat]");
+  if (clickedFilter && isFavoritesOpen) {
+    isFavoritesOpen = false;
+    const favBtn = document.getElementById("favHeaderBtn");
+    if (favBtn) {
+      favBtn.style.background = "#fff0f3";
+      favBtn.style.color = "#e11d48";
+    }
+  }
+});
 
 </script>
 <!-- زر الصعود السريع للأعلى -->
