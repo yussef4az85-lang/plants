@@ -418,10 +418,11 @@ body {
         <button class="filter-btn" data-cat="fruits">فواكه</button>
         <button class="filter-btn" data-cat="flowers">أزهار</button> 
         <button class="filter-btn" data-cat="vegetables">خضراوات </button>
-    </div><button onclick="showOnlyFavorites()" style="background: #fff0f3; color: #e11d48; border: 1px solid #fecdd3; padding: 8px 16px; border-radius: 20px; font-weight: 700; cursor: pointer;">
+        <button type="button" onclick="showFavoritesList()" style="background: #fff0f3; color: #e11d48; border: 1px solid #fecdd3; padding: 8px 16px; border-radius: 20px; font-weight: 700; cursor: pointer;">
   ❤️ نباتاتي (<span id="favCountBadge">0</span>)
 </button>
 
+    </div>
 
     <main class="container">
         <!-- بداية منطقة الإعلان -->
@@ -1567,6 +1568,23 @@ function googleTranslateElementInit() {
   function closeLegalModal() {
     document.getElementById('legalModal').style.display = 'none';
   }
+  function showFavoritesList() {
+  const savedIds = getSavedPlants();
+  if (savedIds.length === 0) {
+    alert("قائمة نباتاتك المفضلة فارغة حالياً! افتح أي نبتة واضغط على زر (حفظ في نباتاتي) لإضافتها هنا.");
+    return;
+  }
+  
+  // إزالة التفعيل النشط (active) عن أزرار التصنيفات الأخرى
+  document.querySelectorAll(".filter-btn").forEach(btn => btn.classList.remove("active"));
+  
+  // تفريغ شريط البحث واستدعاء عرض المفضلة
+  const searchBox = document.getElementById("searchInput");
+  if (searchBox) searchBox.value = "";
+  
+  displayPlants("favorites", "");
+}
+
 </script>
 <!-- زر الصعود السريع للأعلى -->
 <button id="scrollTopBtn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" style="display: none; position: fixed; bottom: 75px; left: 18px; z-index: 999; width: 42px; height: 42px; border-radius: 50%; background: #2e7d32; color: #fff; border: none; font-size: 18px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2);">
