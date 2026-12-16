@@ -947,7 +947,16 @@ const imgObserver = new IntersectionObserver((entries, observer) => {
 
 function displayPlants(filterCat = "all", searchTerm = "") {
     grid.innerHTML = "";
-    
+      // إذا كان التصنيف المطلوب ليس "favorites"، أعد زر المفضلة لوضعه الطبيعي فوراً
+  if (filterCat !== "favorites") {
+    isFavoritesOpen = false;
+    const favBtn = document.getElementById("favHeaderBtn");
+    if (favBtn) {
+      favBtn.style.background = "#fff0f3";
+      favBtn.style.color = "#e11d48";
+    }
+  }
+
     const filtered = plantData.filter(p => {
             const matchesCat = filterCat === "all" || (filterCat === "favorites" ? getSavedPlants().includes(p.id) : p.cat === filterCat);
         const term = searchTerm.trim().toLowerCase();
@@ -1620,6 +1629,28 @@ document.addEventListener("click", function (e) {
       favBtn.style.color = "#e11d48";
     }
   }
+});
+// ربط جميع أزرار التصنيفات (الكل، داخلية، خارجية...) للخروج التلقائي من المفضلة وعرض القسم المختار
+document.querySelectorAll(".filter-btn").forEach(btn => {
+  btn.addEventListener("click", function () {
+    // 1. إغلاق حالة المفضلة وإعادة زر "نباتاتي" للونه الطبيعي
+    isFavoritesOpen = false;
+    const favBtn = document.getElementById("favHeaderBtn");
+    if (favBtn) {
+      favBtn.style.background = "#fff0f3";
+      favBtn.style.color = "#e11d48";
+    }
+
+    // 2. تفعيل الزر المضغوط وعرض تصنيفه فوراً
+    document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+    this.classList.add("active");
+
+    const selectedCat = this.getAttribute("data-cat") || "all";
+    const searchBox = document.getElementById("searchInput");
+    const searchVal = searchBox ? searchBox.value : "";
+
+    displayPlants(selectedCat, searchVal);
+  });
 });
 
 </script>
