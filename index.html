@@ -1618,21 +1618,12 @@ function showFavoritesList() {
   displayPlants("favorites", "");
 }
 
-// إعادة ضبط حالة زر المفضلة تلقائياً عند الضغط على أي زر تصنيف آخر (مثل الكل أو داخلية)
-document.addEventListener("click", function (e) {
-  const clickedFilter = e.target.closest(".filter-btn, [data-cat]");
-  if (clickedFilter && isFavoritesOpen) {
-    isFavoritesOpen = false;
-    const favBtn = document.getElementById("favHeaderBtn");
-    if (favBtn) {
-      favBtn.style.background = "#fff0f3";
-      favBtn.style.color = "#e11d48";
-    }
-  }
-});
-// ربط جميع أزرار التصنيفات (الكل، داخلية، خارجية...) للخروج التلقائي من المفضلة وعرض القسم المختار
-document.querySelectorAll(".filter-btn").forEach(btn => {
-  btn.addEventListener("click", function () {
+// إعادة ضبط أزرار التصنيفات (الكل، داخلية، خارجية...) للخروج الفوري من المفضلة وعرض القسم المختار
+document.querySelectorAll(".filter-btn").forEach(oldBtn => {
+  const newBtn = oldBtn.cloneNode(true);
+  oldBtn.parentNode.replaceChild(newBtn, oldBtn);
+
+  newBtn.addEventListener("click", function () {
     // 1. إغلاق حالة المفضلة وإعادة زر "نباتاتي" للونه الطبيعي
     isFavoritesOpen = false;
     const favBtn = document.getElementById("favHeaderBtn");
@@ -1652,6 +1643,7 @@ document.querySelectorAll(".filter-btn").forEach(btn => {
     displayPlants(selectedCat, searchVal);
   });
 });
+
 
 </script>
 <!-- زر الصعود السريع للأعلى -->
