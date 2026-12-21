@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>موسوعة النباتات الكبرى</title>
-  <link href="https://googleapis.com" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="ios/180.png">
-  <meta name="theme-color" content="#f0f2f5">
+<meta name="theme-color" content="#f4f7f5">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -22,15 +22,15 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="موسوعة النباتات الكبرى - نبتتك">
 <meta property="og:title" content="🌿 موسوعة النباتات الكبرى | دليلك الشامل للعناية بالنباتات وتشخيص أمراضها">
-<meta property="og:description" content="اكتشف طرق الري والإضاءة والتسميد وعلاج الأمراض لأكثر من 240 نباتاً مع ترشيح أفضل المستلزمات الزراعية.">
+<meta name="description" content="موسوعة النباتات الكبرى (نبتتك): دليلك الشامل للعناية بالنباتات المنزلية والخارجية، تشخيص أمراض النباتات، علاج اصفرار الأوراق، وجداول الري والتسميد.">
 <meta property="og:url" content="https://yussef4az85-lang.github.io/plants/">
-<meta property="og:image" content="https://unsplash.com">
+<meta property="og:image" content="https://unsplash.com/ios/512.png">
 
 <!-- بطاقة المشاركة لمنصة إكس (Twitter / X) و Pinterest -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="🌿 موسوعة النباتات الكبرى | دليلك الشامل للعناية بالنباتات">
 <meta name="twitter:description" content="دليل متكامل للعناية بالنباتات المنزلية والخارجية وعلاج مشاكلها خطوة بخطوة.">
-<meta name="twitter:image" content="https://unsplash.com">
+<meta name="twitter:image" content="https://yussef4az85-lang.github.io/plants/ios/512.png">
 
 </head>
 
@@ -448,16 +448,16 @@ body {
       <div class="modal-content">
         <span class="close">&times;</span>
         <div id="modalData"></div>
-        <!-- زر الرابط المباشر لـ Adsterra تحت معلومات النبات -->
-<div style="margin-top: 12px; text-align: center;">
+       <div style="margin-top: 12px; text-align: center;">
   <a id="adsterraDirectBtn" href="https://asiafilm.org/4/6c1ac30acc78c89e7211b1aec144a4f2" target="_blank" rel="nofollow sponsored noopener" style="display: block; width: 100%; padding: 12px; background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%); color: #ffffff; text-decoration: none; border-radius: 12px; font-weight: 700; font-size: 14.5px; box-shadow: 0 4px 10px rgba(46, 125, 50, 0.2); transition: transform 0.2s ease;">
-    📖 عرض المزيد من أسرار العناية
+    إعلان: عروض ومستلزمات زراعية
   </a>
 </div>
 
+
 <div style="margin-top: 15px; display: flex; flex-direction: column; gap: 10px;">
-    <a id="buyPlantSeedBtn" href="#" target="_blank" rel="nofollow sponsored" style="display: block; background: #FF9900; color: #111; text-align: center; padding: 12px; border-radius: 10px; text-decoration: none; font-weight: bold; font-size: 14px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
-        🌱 اشترِ بذور أو شتلات هذه النبتة
+    <a id="buyPlantSeedBtn" href="#" target="_blank" rel="nofollow sponsored noopener" style="display: block; background: #FF9900; color: #111; text-align: center; padding: 12px; border-radius: 10px; text-decoration: none; font-weight: bold; font-size: 14px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+  🌱 اشترِ بذور أو شتلات هذه النبتة
     </a>
 
     <div id="allSuppliesSection" class="pro-store-section">
@@ -1314,7 +1314,8 @@ function displayPlants(filterCat = "all", searchTerm = "") {
     function showModal(p, img) {
   // 1. تحديد بلد الزائر واللغة ورابط المتجر
   const isEgypt = Intl.DateTimeFormat().resolvedOptions().timeZone === "Africa/Cairo";
-  const amzDomain = isEgypt ? "https://amazon.eg" : "https://amazon.com";
+  
+  const amzDomain = isEgypt ? "https://www.amazon.eg" : "https://www.amazon.com";
   const amzTag = isEgypt ? "nabtatak-21" : "nabtatak-20";
   const currentLang = document.documentElement.lang || (isEgypt ? "ar" : "en");
   const isEn = currentLang === "en";
@@ -1977,10 +1978,74 @@ window.openPlantById = function(id) {
 
 
 </script>
+<script src="plants-upgrade.js"></script>
 <!-- زر الصعود السريع للأعلى -->
 <button id="scrollTopBtn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" style="display: none; position: fixed; bottom: 75px; left: 18px; z-index: 999; width: 42px; height: 42px; border-radius: 50%; background: #2e7d32; color: #fff; border: none; font-size: 18px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2);">
   ⬆️
 </button>
+
+<script>
+  let tz = "";
+  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+  const isEgypt = tz === "Africa/Cairo" || tz === "Egypt";
+
+  const amzDomain = isEgypt ? "https://amazon.eg" : "https://amazon.com";
+  const amzTag = isEgypt ? "nabtatak-21" : "nabtatak-20";
+
+  function buildLink(egQuery, globalQuery) {
+    const chosen = isEgypt ? egQuery : (globalQuery || egQuery);
+    return `${amzDomain}/s?k=${encodeURIComponent((chosen || "").trim())}&tag=${amzTag}`;
+  }
+
+  const careQueries = [
+    ["تربة بيتموس وبيرلايت", "peat moss perlite potting mix"],
+    ["سماد حديد مخلبي", "chelated iron fertilizer plants"],
+    ["سماد NPK عبوة صغيرة", "NPK fertilizer small pack"],
+    ["سماد NPK 1 كيلو", "NPK fertilizer 1kg"],
+    ["بخاخ ماء بالضغط للنباتات", "pressure spray bottle plants"],
+    ["أصص زرع بفتحات تصريف", "plant pots with drainage holes"],
+    ["إضاءة نمو نباتات LED", "LED grow light indoor plants"],
+    ["مقص تقليم نباتات", "pruning shears garden"],
+    ["أحواض زرع بلكونة بحامل", "balcony railing planter holder"],
+    ["أصص شتلات مع بطاقات", "seedling pots with plant labels"],
+    ["طقم أدوات زراعة يدوية", "hand garden tool set trowel"],
+    ["جهاز قياس رطوبة التربة", "soil moisture meter plants"]
+  ];
+
+  Array.from(document.querySelectorAll("a"))
+    .filter((a) => a.textContent.includes("عرض السعر على أمازون"))
+    .forEach((link, idx) => {
+      const pair = careQueries[idx];
+      if (!pair) return;
+      link.href = buildLink(pair[0], pair[1]);
+      link.target = "_blank";
+      link.rel = "nofollow sponsored noopener";
+    });
+
+  const seedBtn = Array.from(document.querySelectorAll("a"))
+    .find((a) => a.textContent.includes("اشترِ بذور أو شتلات هذه النبتة"));
+
+  function syncSeedButtonFromModal() {
+    if (!seedBtn) return;
+    const modal = seedBtn.closest("[role='dialog'], .modal, div");
+    const heading = modal ? modal.querySelector("h2, h3") : null;
+    const plantName = heading ? heading.textContent.trim() : "";
+    if (!plantName) return;
+
+    const nextHref = buildLink(`بذور أو شتلة ${plantName}`, `${plantName} seeds or live plant`);
+    if (seedBtn.href !== nextHref) {
+      seedBtn.href = nextHref;
+      seedBtn.target = "_blank";
+      seedBtn.rel = "nofollow sponsored noopener";
+    }
+  }
+
+  if (seedBtn) {
+    syncSeedButtonFromModal();
+    const observer = new MutationObserver(syncSeedButtonFromModal);
+    observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+</script>
 
 
 </body>
